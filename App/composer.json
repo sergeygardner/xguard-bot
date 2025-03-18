@@ -9,13 +9,15 @@
     "guzzlehttp/guzzle": "^7.0",
     "doctrine/migrations": "^3.6",
     "symfony/yaml": "^6.2",
-    "pear/console_table": "*"
+    "pear/console_table": "*",
+    "symfony/validator": "^6.3"
   },
   "require-dev": {
     "roave/security-advisories": "dev-latest",
-    "phpunit/phpunit": "^9.0",
-    "phpunit/php-code-coverage": "^9.0",
-    "symfony/var-dumper": "^6.0"
+    "phpunit/phpunit": "^10.0",
+    "phpunit/php-code-coverage": "^10.0",
+    "symfony/var-dumper": "^6.0",
+    "phpstan/phpstan": "^2.1"
   },
   "autoload": {
     "psr-4": {

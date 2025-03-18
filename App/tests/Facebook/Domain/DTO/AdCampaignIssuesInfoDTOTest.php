@@ -1,30 +1,33 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 
 namespace Test\XGuard\Bot\Facebook\Domain\DTO;
 
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Facebook\Application\Service\DTOFactoryService;
 
 /**
  *
  */
-final class AdCampaignIssuesInfoDTOTest extends TestCase
+final class AdCampaignIssuesInfoDTOTest extends AbstractTestCase
 {
 
     /**
      * @return array[]
      */
-    public function dataProvider(): array
+    public static function dataProvider(): array
     {
         return [
             [
                 [
-                    'error_code'    => 444,
-                    'error_message' => 'error_message',
-                    'error_summary' => 'error_summary',
-                    'error_type'    => 'error_type',
-                    'level'         => 'level',
+                    [
+                        'error_code'    => 444,
+                        'error_message' => 'error_message',
+                        'error_summary' => 'error_summary',
+                        'error_type'    => 'error_type',
+                        'level'         => 'level',
+                    ],
                 ],
             ],
         ];
@@ -45,15 +48,18 @@ final class AdCampaignIssuesInfoDTOTest extends TestCase
 
         $adCampaignIssuesInfoDTO = $DTOFactoryService->createDTOFromAdCampaignIssuesInfo($data);
 
-        self::assertIsObject($adCampaignIssuesInfoDTO);
-        self::assertEquals($data['error_code'], $adCampaignIssuesInfoDTO->error_code);
-        self::assertEquals($data['error_message'], $adCampaignIssuesInfoDTO->error_message);
-        self::assertEquals($data['error_summary'], $adCampaignIssuesInfoDTO->error_summary);
-        self::assertEquals($data['error_type'], $adCampaignIssuesInfoDTO->error_type);
-        self::assertEquals($data['level'], $adCampaignIssuesInfoDTO->level);
+        foreach ($adCampaignIssuesInfoDTO as $key => $adCampaignIssueInfoDTO) {
+            self::assertIsObject($adCampaignIssueInfoDTO);
+            self::assertEquals($data[$key]['error_code'], $adCampaignIssueInfoDTO->error_code);
+            self::assertEquals($data[$key]['error_message'], $adCampaignIssueInfoDTO->error_message);
+            self::assertEquals($data[$key]['error_summary'], $adCampaignIssueInfoDTO->error_summary);
+            self::assertEquals($data[$key]['error_type'], $adCampaignIssueInfoDTO->error_type);
+            self::assertEquals($data[$key]['level'], $adCampaignIssueInfoDTO->level);
+        }
+
         self::assertEquals(
             json_encode($data, JSON_THROW_ON_ERROR),
-            json_encode($adCampaignIssuesInfoDTO, JSON_THROW_ON_ERROR)
+            json_encode($adCampaignIssuesInfoDTO, JSON_THROW_ON_ERROR),
         );
     }
 }

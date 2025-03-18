@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Domain\DTO;
 
 use JsonSerializable;
@@ -58,13 +60,13 @@ class AdPromotedObjectDTO implements JsonSerializable
         public readonly string $place_page_set_id,
         public readonly string $product_catalog_id,
         public readonly string $product_set_id,
-        public readonly string $retention_days
+        public readonly string $retention_days,
     ) {
 
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed>
      */
     public function jsonSerialize(): array
     {

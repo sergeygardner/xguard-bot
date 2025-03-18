@@ -3,7 +3,7 @@
 namespace Test\XGuard\Bot\Facebook\Domain\DTO;
 
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use TypeError;
 use XGuard\Bot\Facebook\Application\Service\DTOFactoryService;
 use XGuard\Bot\Facebook\Domain\Enum\AdCampaignLearningStageInfoStatusEnum;
@@ -11,13 +11,13 @@ use XGuard\Bot\Facebook\Domain\Enum\AdCampaignLearningStageInfoStatusEnum;
 /**
  *
  */
-final class AdCampaignLearningStageInfoDTOTest extends TestCase
+final class AdCampaignLearningStageInfoDTOTest extends AbstractTestCase
 {
 
     /**
      * @return array[]
      */
-    public function dataProvider(): array
+    public static function dataProvider(): array
     {
         return [
             [

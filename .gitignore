@@ -40,3 +40,4 @@ vendor
 *.gz*
 *.local*
 coverage
+App/report

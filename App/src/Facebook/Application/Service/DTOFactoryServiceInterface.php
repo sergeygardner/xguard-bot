@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Application\Service;
 
 use XGuard\Bot\Facebook\Domain\DTO\AdAccountDTO;
@@ -87,593 +89,609 @@ interface DTOFactoryServiceInterface
 {
 
     /**
-     * @param array|null $adAccount
+     * @param array<string, mixed>|null $adAccount
      *
      * @return AdAccountDTO|null
      */
     public function createDTOFromAdAccount(?array $adAccount): ?AdAccountDTO;
 
     /**
-     * @param array|null $adAccountPromotableObjects
+     * @param array<string, mixed>|null $adAccountPromotableObjects
      *
      * @return AdAccountPromotableObjectsDTO|null
      */
     public function createDTOFromAdAccountPromotableObjects(
-        ?array $adAccountPromotableObjects
+        ?array $adAccountPromotableObjects,
     ): ?AdAccountPromotableObjectsDTO;
 
     /**
-     * @param array|null $adBidAdjustments
+     * @param array<string, mixed>|null $adBidAdjustments
      *
      * @return AdBidAdjustmentsDTO|null
      */
     public function createDTOFromAdBidAdjustments(?array $adBidAdjustments): ?AdBidAdjustmentsDTO;
 
     /**
-     * @param array|null $adCampaignBidConstraint
+     * @param array<string, mixed>|null $adCampaignBidConstraint
      *
      * @return AdCampaignBidConstraintDTO|null
      */
     public function createDTOFromAdCampaignBidConstraint(?array $adCampaignBidConstraint): ?AdCampaignBidConstraintDTO;
 
     /**
-     * @param array|null $adCampaignFrequencyControlSpecs
+     * @param array<string, mixed>|null $adCampaignFrequencyControlSpecs
+     *
+     * @return array<AdCampaignFrequencyControlSpecsDTO|null>|null
+     */
+    public function createDTOFromAdCampaignFrequencyControlSpecs(
+        ?array $adCampaignFrequencyControlSpecs,
+    ): ?array;
+
+    /**
+     * @param array<string, mixed>|null $adCampaignFrequencyControlSpec
      *
      * @return AdCampaignFrequencyControlSpecsDTO|null
      */
-    public function createDTOFromAdCampaignFrequencyControlSpecs(
-        ?array $adCampaignFrequencyControlSpecs
+    public function createDTOFromAdCampaignFrequencyControlSpec(
+        ?array $adCampaignFrequencyControlSpec,
     ): ?AdCampaignFrequencyControlSpecsDTO;
 
     /**
-     * @param array|null $adCampaignIssuesInfo
+     * @param array<string, mixed>|null $adCampaignIssuesInfo
+     *
+     * @return array<int, AdCampaignIssuesInfoDTO>|null
+     */
+    public function createDTOFromAdCampaignIssuesInfo(?array $adCampaignIssuesInfo): ?array;
+
+    /**
+     * @param array<string, mixed>|null $adCampaignIssuesInfo
      *
      * @return AdCampaignIssuesInfoDTO|null
      */
-    public function createDTOFromAdCampaignIssuesInfo(?array $adCampaignIssuesInfo): ?AdCampaignIssuesInfoDTO;
+    public function createDTOFromAdCampaignIssueInfo(?array $adCampaignIssuesInfo): ?AdCampaignIssuesInfoDTO;
 
     /**
-     * @param array|null $adCampaignLearningStageInfo
+     * @param array<string, mixed>|null $adCampaignLearningStageInfo
      *
      * @return AdCampaignLearningStageInfoDTO|null
      */
     public function createDTOFromAdCampaignLearningStageInfo(
-        ?array $adCampaignLearningStageInfo
+        ?array $adCampaignLearningStageInfo,
     ): ?AdCampaignLearningStageInfoDTO;
 
     /**
-     * @param array|null $adLabel
+     * @param array<string, mixed>|null $adLabel
      *
      * @return AdLabelDTO|null
      */
     public function createDTOFromAdLabel(?array $adLabel): ?AdLabelDTO;
 
     /**
-     * @param array|null $adLabels
+     * @param array<string, mixed>|null $adLabels
      *
      * @return AdLabelDTO[]|null
      */
     public function createDTOFromAdLabels(?array $adLabels): ?array;
 
     /**
-     * @param array|null $adPromotedObject
+     * @param array<string, mixed>|null $adPromotedObject
      *
      * @return AdPromotedObjectDTO|null
      */
     public function createDTOFromAdPromotedObject(?array $adPromotedObject): ?AdPromotedObjectDTO;
 
     /**
-     * @param array|null $adRecommendationData
+     * @param array<string, mixed>|null $adRecommendationData
      *
      * @return AdRecommendationDataDTO|null
      */
     public function createDTOFromAdRecommendationData(?array $adRecommendationData): ?AdRecommendationDataDTO;
 
     /**
-     * @param array|null $adRecommendation
+     * @param array<string, mixed>|null $adRecommendation
      *
      * @return AdRecommendationDTO|null
      */
     public function createDTOFromAdRecommendation(?array $adRecommendation): ?AdRecommendationDTO;
 
     /**
-     * @param array|null $adRecommendations
+     * @param array<string, mixed>|null $adRecommendations
      *
      * @return AdRecommendationDTO[]|null
      */
     public function createDTOFromAdRecommendations(?array $adRecommendations): ?array;
 
     /**
-     * @param array|null $adSet
+     * @param array<string, mixed>|null $adSet
      *
      * @return AdSetDTO|null
      */
     public function createDTOFromAdSet(?array $adSet): ?AdSetDTO;
 
     /**
-     * @param array|null $agencyClientDeclaration
+     * @param array<string, mixed>|null $agencyClientDeclaration
      *
      * @return AgencyClientDeclarationDTO|null
      */
     public function createDTOFromAgencyClientDeclaration(?array $agencyClientDeclaration): ?AgencyClientDeclarationDTO;
 
     /**
-     * @param array|null $ageRange
+     * @param array<string, mixed>|null $ageRange
      *
      * @return AgeRangeDTO|null
      */
     public function createDTOFromAgeRange(?array $ageRange): ?AgeRangeDTO;
 
     /**
-     * @param array|null $applicationAppEventsConfig
+     * @param array<string, mixed>|null $applicationAppEventsConfig
      *
      * @return ApplicationAppEventsConfigDTO|null
      */
     public function createDTOFromApplicationAppEventsConfig(
-        ?array $applicationAppEventsConfig
+        ?array $applicationAppEventsConfig,
     ): ?ApplicationAppEventsConfigDTO;
 
     /**
-     * @param array|null $application
+     * @param array<string, mixed>|null $application
      *
      * @return ApplicationDTO|null
      */
     public function createDTOFromApplication(?array $application): ?ApplicationDTO;
 
     /**
-     * @param array|null $applicationObjectStoreURLs
+     * @param array<string, mixed>|null $applicationObjectStoreURLs
      *
      * @return ApplicationObjectStoreURLsDTO|null
      */
     public function createDTOFromApplicationObjectStoreURLs(
-        ?array $applicationObjectStoreURLs
+        ?array $applicationObjectStoreURLs,
     ): ?ApplicationObjectStoreURLsDTO;
 
     /**
-     * @param array|null $applicationRestrictionInfo
+     * @param array<string, mixed>|null $applicationRestrictionInfo
      *
      * @return ApplicationRestrictionInfoDTO|null
      */
     public function createDTOFromApplicationRestrictionInfo(
-        ?array $applicationRestrictionInfo
+        ?array $applicationRestrictionInfo,
     ): ?ApplicationRestrictionInfoDTO;
 
     /**
-     * @param array|null $applicationSDKInfo
+     * @param array<string, mixed>|null $applicationSDKInfo
      *
      * @return ApplicationSDKInfoDTO|null
      */
     public function createDTOFromApplicationSDKInfo(?array $applicationSDKInfo): ?ApplicationSDKInfoDTO;
 
     /**
-     * @param array|null $attributionSpec
+     * @param array<string, mixed>|null $attributionSpec
      *
-     * @return AttributionSpecDTO|null
+     * @return array<int, AttributionSpecDTO>|null
      */
-    public function createDTOFromAttributionSpec(?array $attributionSpec): ?AttributionSpecDTO;
+    public function createDTOFromAttributionSpec(?array $attributionSpec): ?array;
 
     /**
-     * @param array|null $binding
+     * @param array<string, mixed>|null $binding
      *
      * @return BindingDTO|null
      */
     public function createDTOFromBinding(?array $binding): ?BindingDTO;
 
     /**
-     * @param array|null $bindings
+     * @param array<string, mixed>|null $bindings
      *
      * @return BindingDTO[]|null
      */
     public function createDTOFromBindings(?array $bindings): ?array;
 
     /**
-     * @param array|null $business
+     * @param array<string, mixed>|null $business
      *
      * @return BusinessDTO|null
      */
     public function createDTOFromBusiness(?array $business): ?BusinessDTO;
 
     /**
-     * @param array|null $businessManagedPartnerEligibility
+     * @param array<string, mixed>|null $businessManagedPartnerEligibility
      *
      * @return BusinessManagedPartnerEligibilityDTO|null
      */
     public function createDTOFromBusinessManagedPartnerEligibility(
-        ?array $businessManagedPartnerEligibility
+        ?array $businessManagedPartnerEligibility,
     ): ?BusinessManagedPartnerEligibilityDTO;
 
     /**
-     * @param array|null $businessUser
+     * @param array<string, mixed>|null $businessUser
      *
      * @return BusinessUserDTO|null
      */
     public function createDTOFromBusinessUser(?array $businessUser): ?BusinessUserDTO;
 
     /**
-     * @param array|null $campaign
+     * @param array<string, mixed>|null $campaign
      *
      * @return CampaignDTO|null
      */
     public function createDTOFromCampaign(?array $campaign): ?CampaignDTO;
 
     /**
-     * @param array|null $childEvent
+     * @param array<string, mixed>|null $childEvent
      *
      * @return ChildEventDTO|null
      */
     public function createDTOFromChildEvent(?array $childEvent): ?ChildEventDTO;
 
     /**
-     * @param array|null $childEvents
+     * @param array<string, mixed>|null $childEvents
      *
      * @return ChildEventDTO[]|null
      */
     public function createDTOFromChildEvents(?array $childEvents): ?array;
 
     /**
-     * @param array|null $contextualBundlingSpec
+     * @param array<string, mixed>|null $contextualBundlingSpec
      *
      * @return ContextualBundlingSpecDTO|null
      */
     public function createDTOFromContextualBundlingSpec(?array $contextualBundlingSpec): ?ContextualBundlingSpecDTO;
 
     /**
-     * @param array|null $coordinate
+     * @param array<string, mixed>|null $coordinate
      *
      * @return CoordinateDTO|null
      */
     public function createDTOFromCoordinate(?array $coordinate): ?CoordinateDTO;
 
     /**
-     * @param array|null $copyrightAttributionInsights
+     * @param array<string, mixed>|null $copyrightAttributionInsights
      *
      * @return CopyrightAttributionInsightsDTO|null
      */
     public function createDTOFromCopyrightAttributionInsights(
-        ?array $copyrightAttributionInsights
+        ?array $copyrightAttributionInsights,
     ): ?CopyrightAttributionInsightsDTO;
 
     /**
-     * @param array|null $coverPhoto
+     * @param array<string, mixed>|null $coverPhoto
      *
      * @return CoverPhotoDTO|null
      */
     public function createDTOFromCoverPhoto(?array $coverPhoto): ?CoverPhotoDTO;
 
     /**
-     * @param array|null $currency
+     * @param array<string, mixed>|null $currency
      *
      * @return CurrencyDTO|null
      */
     public function createDTOFromCurrency(?array $currency): ?CurrencyDTO;
 
     /**
-     * @param array|null $deliveryCheck
+     * @param array<string, mixed>|null $deliveryCheck
      *
-     * @return DeliveryCheckDTO|null
+     * @return array<DeliveryCheckDTO>|null
      */
-    public function createDTOFromDeliveryCheck(?array $deliveryCheck): ?DeliveryCheckDTO;
+    public function createDTOFromDeliveryCheck(?array $deliveryCheck): ?array;
 
     /**
-     * @param array|null $engagement
+     * @param array<string, mixed>|null $engagement
      *
      * @return EngagementDTO|null
      */
     public function createDTOFromEngagement(?array $engagement): ?EngagementDTO;
 
     /**
-     * @param array|null $event
+     * @param array<string, mixed>|null $event
      *
      * @return EventDTO|null
      */
     public function createDTOFromEvent(?array $event): ?EventDTO;
 
     /**
-     * @param array|null $experience
+     * @param array<string, mixed>|null $experience
      *
      * @return ExperienceDTO|null
      */
     public function createDTOFromExperience(?array $experience): ?ExperienceDTO;
 
     /**
-     * @param array|null $experiences
+     * @param array<string, mixed>|null $experiences
      *
      * @return ExperienceDTO[]|null
      */
     public function createDTOFromExperiences(?array $experiences): ?array;
 
     /**
-     * @param array|null $extendedCreditEmail
+     * @param array<string, mixed>|null $extendedCreditEmail
      *
      * @return ExtendedCreditEmailDTO|null
      */
     public function createDTOFromExtendedCreditEmail(?array $extendedCreditEmail): ?ExtendedCreditEmailDTO;
 
     /**
-     * @param array|null $extendedCreditInvoiceGroup
+     * @param array<string, mixed>|null $extendedCreditInvoiceGroup
      *
      * @return ExtendedCreditInvoiceGroupDTO|null
      */
     public function createDTOFromExtendedCreditInvoiceGroup(
-        ?array $extendedCreditInvoiceGroup
+        ?array $extendedCreditInvoiceGroup,
     ): ?ExtendedCreditInvoiceGroupDTO;
 
     /**
-     * @param array|null $feedTargeting
+     * @param array<string, mixed>|null $feedTargeting
      *
      * @return FeedTargetingDTO|null
      */
     public function createDTOFromFeedTargeting(?array $feedTargeting): ?FeedTargetingDTO;
 
     /**
-     * @param array|null $fundingSourceDetails
+     * @param array<string, mixed>|null $fundingSourceDetails
      *
      * @return FundingSourceDetailsDTO|null
      */
     public function createDTOFromFundingSourceDetails(?array $fundingSourceDetails): ?FundingSourceDetailsDTO;
 
     /**
-     * @param array|null $iGUser
+     * @param array<string, mixed>|null $iGUser
      *
      * @return IGUserDTO|null
      */
     public function createDTOFromIGUser(?array $iGUser): ?IGUserDTO;
 
     /**
-     * @param array|null $location
+     * @param array<string, mixed>|null $location
      *
      * @return LocationDTO|null
      */
     public function createDTOFromLocation(?array $location): ?LocationDTO;
 
     /**
-     * @param array|null $mailingAddress
+     * @param array<string, mixed>|null $mailingAddress
      *
      * @return MailingAddressDTO|null
      */
     public function createDTOFromMailingAddress(?array $mailingAddress): ?MailingAddressDTO;
 
     /**
-     * @param array|null $managedPartnerBusiness
+     * @param array<string, mixed>|null $managedPartnerBusiness
      *
      * @return ManagedPartnerBusinessDTO|null
      */
     public function createDTOFromManagedPartnerBusiness(?array $managedPartnerBusiness): ?ManagedPartnerBusinessDTO;
 
     /**
-     * @param array|null $messagingFeatureStatus
+     * @param array<string, mixed>|null $messagingFeatureStatus
      *
      * @return MessagingFeatureStatusDTO|null
      */
     public function createDTOFromMessagingFeatureStatus(?array $messagingFeatureStatus): ?MessagingFeatureStatusDTO;
 
     /**
-     * @param array|null $messengerDestinationPageWelcomeMessage
+     * @param array<string, mixed>|null $messengerDestinationPageWelcomeMessage
      *
      * @return MessengerDestinationPageWelcomeMessageDTO|null
      */
     public function createDTOFromMessengerDestinationPageWelcomeMessage(
-        ?array $messengerDestinationPageWelcomeMessage
+        ?array $messengerDestinationPageWelcomeMessage,
     ): ?MessengerDestinationPageWelcomeMessageDTO;
 
     /**
-     * @param array|null $musicVideoCopyright
+     * @param array<string, mixed>|null $musicVideoCopyright
      *
      * @return MusicVideoCopyrightDTO|null
      */
     public function createDTOFromMusicVideoCopyright(?array $musicVideoCopyright): ?MusicVideoCopyrightDTO;
 
     /**
-     * @param array|null $pageCategory
+     * @param array<string, mixed>|null $pageCategory
      *
      * @return PageCategoryDTO|null
      */
     public function createDTOFromPageCategory(?array $pageCategory): ?PageCategoryDTO;
 
     /**
-     * @param array|null $pageCategories
+     * @param array<string, mixed>|null $pageCategories
      *
      * @return PageCategoryDTO[]|null
      */
     public function createDTOFromPageCategories(?array $pageCategories): ?array;
 
     /**
-     * @param array|null $page
+     * @param array<string, mixed>|null $page
      *
      * @return PageDTO|null
      */
     public function createDTOFromPage(?array $page): ?PageDTO;
 
     /**
-     * @param array|null $pageParking
+     * @param array<string, mixed>|null $pageParking
      *
      * @return PageParkingDTO|null
      */
     public function createDTOFromPageParking(?array $pageParking): ?PageParkingDTO;
 
     /**
-     * @param array|null $pagePaymentOptions
+     * @param array<string, mixed>|null $pagePaymentOptions
      *
      * @return PagePaymentOptionsDTO|null
      */
     public function createDTOFromPagePaymentOptions(?array $pagePaymentOptions): ?PagePaymentOptionsDTO;
 
     /**
-     * @param array|null $pageRestaurantServices
+     * @param array<string, mixed>|null $pageRestaurantServices
      *
      * @return PageRestaurantServicesDTO|null
      */
     public function createDTOFromPageRestaurantServices(?array $pageRestaurantServices): ?PageRestaurantServicesDTO;
 
     /**
-     * @param array|null $pageRestaurantSpecialties
+     * @param array<string, mixed>|null $pageRestaurantSpecialties
      *
      * @return PageRestaurantSpecialtiesDTO|null
      */
     public function createDTOFromPageRestaurantSpecialties(
-        ?array $pageRestaurantSpecialties
+        ?array $pageRestaurantSpecialties,
     ): ?PageRestaurantSpecialtiesDTO;
 
     /**
-     * @param array|null $pageStartDate
+     * @param array<string, mixed>|null $pageStartDate
      *
      * @return PageStartDateDTO|null
      */
     public function createDTOFromPageStartDate(?array $pageStartDate): ?PageStartDateDTO;
 
     /**
-     * @param array|null $pageStartInfo
+     * @param array<string, mixed>|null $pageStartInfo
      *
      * @return PageStartInfoDTO|null
      */
     public function createDTOFromPageStartInfo(?array $pageStartInfo): ?PageStartInfoDTO;
 
     /**
-     * @param array|null $paymentPricePoints
+     * @param array<string, mixed>|null $paymentPricePoints
      *
      * @return PaymentPricePointsDTO|null
      */
     public function createDTOFromPaymentPricePoints(?array $paymentPricePoints): ?PaymentPricePointsDTO;
 
     /**
-     * @param array|null $place
+     * @param array<string, mixed>|null $place
      *
      * @return PlaceDTO|null
      */
     public function createDTOFromPlace(?array $place): ?PlaceDTO;
 
     /**
-     * @param array|null $post
+     * @param array<string, mixed>|null $post
      *
      * @return PostDTO|null
      */
     public function createDTOFromPost(?array $post): ?PostDTO;
 
     /**
-     * @param array|null $privacy
+     * @param array<string, mixed>|null $privacy
      *
      * @return PrivacyDTO|null
      */
     public function createDTOFromPrivacy(?array $privacy): ?PrivacyDTO;
 
     /**
-     * @param array|null $profile
+     * @param array<string, mixed>|null $profile
      *
      * @return ProfileDTO|null
      */
     public function createDTOFromProfile(?array $profile): ?ProfileDTO;
 
     /**
-     * @param array|null $reachFrequencySpec
+     * @param array<string, mixed>|null $reachFrequencySpec
      *
      * @return ReachFrequencySpecDTO|null
      */
     public function createDTOFromReachFrequencySpec(?array $reachFrequencySpec): ?ReachFrequencySpecDTO;
 
     /**
-     * @param array|null $share
+     * @param array<string, mixed>|null $share
      *
      * @return ShareDTO|null
      */
     public function createDTOFromShare(?array $share): ?ShareDTO;
 
     /**
-     * @param array|null $systemUser
+     * @param array<string, mixed>|null $systemUser
      *
      * @return SystemUserDTO|null
      */
     public function createDTOFromSystemUser(?array $systemUser): ?SystemUserDTO;
 
     /**
-     * @param array|null $targeting
+     * @param array<string, mixed>|null $targeting
      *
      * @return TargetingDTO|null
      */
     public function createDTOFromTargeting(?array $targeting): ?TargetingDTO;
 
     /**
-     * @param array|null $user
+     * @param array<string, mixed>|null $user
      *
      * @return UserDTO|null
      */
     public function createDTOFromUser(?array $user): ?UserDTO;
 
     /**
-     * @param array|null $users
+     * @param array<string, mixed>|null $users
      *
      * @return UserDTO[]|null
      */
     public function createDTOFromUsers(?array $users): ?array;
 
     /**
-     * @param array|null $video
+     * @param array<string, mixed>|null $video
      *
      * @return VideoDTO|null
      */
     public function createDTOFromVideo(?array $video): ?VideoDTO;
 
     /**
-     * @param array|null $videoFormat
+     * @param array<string, mixed>|null $videoFormat
      *
      * @return VideoFormatDTO|null
      */
     public function createDTOFromVideoFormat(?array $videoFormat): ?VideoFormatDTO;
 
     /**
-     * @param array|null $videoFormats
+     * @param array<string, mixed>|null $videoFormats
      *
      * @return VideoFormatDTO[]|null
      */
     public function createDTOFromVideoFormats(?array $videoFormats): ?array;
 
     /**
-     * @param array|null $videoStatus
+     * @param array<string, mixed>|null $videoStatus
      *
      * @return VideoStatusDTO|null
      */
     public function createDTOFromVideoStatus(?array $videoStatus): ?VideoStatusDTO;
 
     /**
-     * @param array|null $videoUploadLimits
+     * @param array<string, mixed>|null $videoUploadLimits
      *
      * @return VideoUploadLimitsDTO|null
      */
     public function createDTOFromVideoUploadLimits(?array $videoUploadLimits): ?VideoUploadLimitsDTO;
 
     /**
-     * @param array|null $voipInfo
+     * @param array<string, mixed>|null $voipInfo
      *
      * @return VoipInfoDTO|null
      */
     public function createDTOFromVoipInfo(?array $voipInfo): ?VoipInfoDTO;
 
     /**
-     * @param array|null $userApplicationBusinessUser
+     * @param array<string, mixed>|null $userApplicationBusinessUser
      *
      * @return UserDTO|ApplicationDTO|BusinessUserDTO|null
      */
     public function createDTOFromUserApplicationBusinessUser(
-        ?array $userApplicationBusinessUser
+        ?array $userApplicationBusinessUser,
     ): null|UserDTO|ApplicationDTO|BusinessUserDTO;
 
     /**
-     * @param array|null $businessUserSystemUser
+     * @param array<string, mixed>|null $businessUserSystemUser
      *
      * @return BusinessUserDTO|SystemUserDTO|null
      */
     public function createDTOFromBusinessUserSystemUser(
-        ?array $businessUserSystemUser
+        ?array $businessUserSystemUser,
     ): null|BusinessUserDTO|SystemUserDTO;
 
     /**
-     * @param array|null $userPage
+     * @param array<string, mixed>|null $userPage
      *
      * @return UserDTO|PageDTO|null
      */
     public function createDTOFromUserPage(?array $userPage): null|UserDTO|PageDTO;
 
     /**
-     * @param array|null $accessToken
+     * @param array<string, mixed>|null $accessToken
      *
      * @return AccessTokenDTO|null
      */
@@ -694,6 +712,13 @@ interface DTOFactoryServiceInterface
     public function checkArrayOfIntegers(?int ...$arrayOfIntegers): ?array;
 
     /**
+     * @param array<int, array<int, int|null>>|null $arrayOfArrayOfIntegers
+     *
+     * @return array<int, array<int, int>>|null
+     */
+    public function checkArrayOfArrayOfIntegers(?array $arrayOfArrayOfIntegers): ?array;
+
+    /**
      * @param bool|null ...$arrayOfBooleans
      *
      * @return bool[]|null
@@ -701,7 +726,7 @@ interface DTOFactoryServiceInterface
     public function checkArrayOfBooleans(?bool ...$arrayOfBooleans): ?array;
 
     /**
-     * @param array|null $map
+     * @param array<string, mixed>|null $map
      *
      * @return string[]|null
      * @example ['KEY'=>'VALUE']

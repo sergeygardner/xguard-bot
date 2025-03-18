@@ -3,7 +3,7 @@
 namespace Test\XGuard\Bot\Facebook\Domain\ValueObject;
 
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use TypeError;
 use XGuard\Bot\Facebook\Domain\ValueObject\ClientIdValueObject;
 use XGuard\Bot\Shared\Domain\Exception\InvalidObjectValueException;
@@ -11,13 +11,13 @@ use XGuard\Bot\Shared\Domain\Exception\InvalidObjectValueException;
 /**
  *
  */
-final class ClientIdValueObjectTest extends TestCase
+final class ClientIdValueObjectTest extends AbstractTestCase
 {
 
     /**
      * @return array[]
      */
-    public function dataProvider(): array
+    public static function dataProvider(): array
     {
         return [
             [

@@ -3,7 +3,7 @@
 namespace Test\XGuard\Bot\Telegram\Infrastructure\Service;
 
 use DateTimeImmutable;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Shared\Domain\Entity\MessageEntity;
 use XGuard\Bot\Shared\Domain\ValueObject\ChannelNameValueObject;
 use XGuard\Bot\Shared\Domain\ValueObject\TextValueObject;
@@ -16,7 +16,7 @@ use XGuard\Bot\Telegram\Infrastructure\Service\RequestBodyServiceInterface;
 /**
  *
  */
-final class RequestBodyServiceTest extends TestCase
+final class RequestBodyServiceTest extends AbstractTestCase
 {
 
     /**
@@ -39,7 +39,7 @@ final class RequestBodyServiceTest extends TestCase
 
         $messageEntity = new MessageEntity(
             UuidValueObject::generate(),
-            new DateTimeImmutable,
+            new DateTimeImmutable(),
             UuidValueObject::generate(),
             new TextValueObject('channelName'),
         );

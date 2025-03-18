@@ -7,7 +7,7 @@ use DateTime;
 use Error;
 use Exception;
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Facebook\Application\Service\DTOFactoryService;
 use XGuard\Bot\Facebook\Domain\Enum\CategoryEventEnum;
 use XGuard\Bot\Facebook\Domain\Enum\OnlineEventFormatEnum;
@@ -16,14 +16,14 @@ use XGuard\Bot\Facebook\Domain\Enum\TypeEventEnum;
 /**
  *
  */
-final class EventDTOTest extends TestCase
+final class EventDTOTest extends AbstractTestCase
 {
 
     /**
      * @return array[]
      * @throws Exception
      */
-    public function dataProvider(): array
+    public static function dataProvider(): array
     {
         return [
             [

@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,18 +8,19 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Infrastructure\Doctrine\DBAL\Types;
 
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Types\ConversionException;
-use Doctrine\DBAL\Types\IntegerType;
+use Doctrine\DBAL\Types\Type;
 use Throwable;
 use XGuard\Bot\Facebook\Domain\ValueObject\ChannelIdValueObject;
 
 /**
  * DBAL ChannelId
  */
-final class ChannelIdType extends IntegerType
+final class ChannelIdType extends Type
 {
 
     /**
@@ -34,11 +36,8 @@ final class ChannelIdType extends IntegerType
         try {
             return new ChannelIdValueObject((string)$value);
         } catch (Throwable $exception) {
-            throw ConversionException::conversionFailedInvalidType(
-                $value,
-                __CLASS__,
-                [ChannelIdValueObject::class],
-                $exception
+            throw new ConversionException(
+                previous: $exception,
             );
         }
     }
@@ -50,14 +49,20 @@ final class ChannelIdType extends IntegerType
     public function convertToDatabaseValue($value, AbstractPlatform $platform): string
     {
         if (!($value instanceof ChannelIdValueObject)) {
-            throw ConversionException::conversionFailedInvalidType(
-                $value,
-                __CLASS__,
-                [ChannelIdValueObject::class]
+            throw new ConversionException(
+                message: sprintf(
+                    'Value (%s) is not an instance of (%s)',
+                    var_export($value, true),
+                    ChannelIdValueObject::class,
+                ),
             );
         }
 
         return $value->getValue();
     }
 
+    public function getSQLDeclaration(array $column, AbstractPlatform $platform): string
+    {
+        return $platform->getBigIntTypeDeclarationSQL($column);
+    }
 }

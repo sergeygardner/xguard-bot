@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Telegram\Domain\DTO;
 
 use JsonSerializable;
@@ -18,7 +20,7 @@ final class InlineKeyboardMarkupDTO implements JsonSerializable
 {
 
     /**
-     * @param InlineKeyboardButtonDTO[][] $inline_keyboard Array of button rows, each represented by an Array of InlineKeyboardButton objects
+     * @param array<int, InlineKeyboardButtonDTO> $inline_keyboard Array of button rows, each represented by an Array of InlineKeyboardButton objects
      */
     public function __construct(public readonly array $inline_keyboard)
     {
@@ -26,7 +28,7 @@ final class InlineKeyboardMarkupDTO implements JsonSerializable
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed> 
      */
     public function jsonSerialize(): array
     {

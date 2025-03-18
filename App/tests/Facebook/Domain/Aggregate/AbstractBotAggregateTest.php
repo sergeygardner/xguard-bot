@@ -2,12 +2,16 @@
 
 namespace Test\XGuard\Bot\Facebook\Domain\Aggregate;
 
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 
 /**
  *
  */
-final class AbstractBotAggregateTest extends TestCase
+final class AbstractBotAggregateTest extends AbstractTestCase
 {
 
+    public function test_construct(): void
+    {
+        $this->markTestSkipped();
+    }
 }

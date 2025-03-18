@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Shared\Domain\DTO;
 
 use JsonSerializable;
@@ -19,7 +21,7 @@ final class CriteriaDTO implements JsonSerializable
 
     /**
      * @param string $class
-     * @param array  $value
+     * @param array<string, mixed> $value
      */
     public function __construct(public readonly string $class, public readonly array $value)
     {
@@ -27,13 +29,13 @@ final class CriteriaDTO implements JsonSerializable
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed> 
      */
     public function jsonSerialize(): array
     {
         return [
-            $this->class,
-            $this->value,
+            'class' => $this->class,
+            'value' => $this->value,
         ];
     }
 }

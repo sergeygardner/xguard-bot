@@ -2,7 +2,7 @@
 
 namespace Test\XGuard\Bot\Telegram\Infrastructure\Service;
 
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Shared\Domain\ValueObject\BaseURIValueObject;
 use XGuard\Bot\Shared\Domain\ValueObject\TokenValueObject;
 use XGuard\Bot\Telegram\Infrastructure\Service\RequestURIService;
@@ -11,7 +11,7 @@ use XGuard\Bot\Telegram\Infrastructure\Service\RequestURIServiceInterface;
 /**
  *
  */
-final class RequestURIServiceTest extends TestCase
+final class RequestURIServiceTest extends AbstractTestCase
 {
 
     /**

@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Telegram\Infrastructure\Service;
 
 use XGuard\Bot\Shared\Domain\Entity\MessageEntity;
@@ -19,6 +21,11 @@ use XGuard\Bot\Telegram\Infrastructure\Exception\RequestServiceException;
  */
 interface RequestServiceInterface
 {
+
+    /**
+     * @return RequestURIServiceInterface
+     */
+    public function getRequestURIService(): RequestURIServiceInterface;
 
     /**
      * @param ChannelEntity $channelEntity

@@ -3,15 +3,14 @@
 namespace Test\XGuard\Bot\Facebook\Infrastructure\Doctrine\DBAL\Types;
 
 use Doctrine\DBAL\Exception;
-use PHPUnit\Framework\TestCase;
-use Test\XGuard\Bot\InMemoryEntityManager;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Facebook\Domain\ValueObject\ClientIdValueObject;
 use XGuard\Bot\Facebook\Infrastructure\Doctrine\DBAL\Types\ClientIdType;
 
 /**
  *
  */
-final class ClientIdTypeTest extends TestCase
+final class ClientIdTypeTest extends AbstractTestCase
 {
 
     /**
@@ -20,10 +19,9 @@ final class ClientIdTypeTest extends TestCase
      */
     public function testConstruct(): void
     {
-        $databasePlatform = (new InMemoryEntityManager())->getConnection()->getDatabasePlatform();
+        $databasePlatform = $this->mockedEntityManager->getConnection()->getDatabasePlatform();
         $clientIdType     = new ClientIdType();
         self::assertIsObject($clientIdType);
-        self::assertNotEmpty($clientIdType->getName());
         self::assertNotEmpty($clientIdType->getBindingType());
         self::assertNotEmpty(
             $clientIdType->convertToDatabaseValue(new ClientIdValueObject('clientId'), $databasePlatform)
@@ -43,7 +41,5 @@ final class ClientIdTypeTest extends TestCase
                 $databasePlatform
             )
         );
-        self::assertFalse($clientIdType->canRequireSQLConversion());
-        self::assertFalse($clientIdType->requiresSQLCommentHint($databasePlatform));
     }
 }

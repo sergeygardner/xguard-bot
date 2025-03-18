@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Shared\Domain\Entity;
 
 use DateTimeInterface;
@@ -27,10 +29,8 @@ class MessageEntity implements JsonSerializable
         private readonly UuidValueObject $id,
         private readonly DateTimeInterface $date_create,
         private readonly UuidValueObject $channel,
-        private readonly TextValueObject $text,
-
+        private TextValueObject $text,
     ) {
-
     }
 
     /**
@@ -57,6 +57,11 @@ class MessageEntity implements JsonSerializable
         return $this->channel;
     }
 
+    public function setText(TextValueObject $text): void
+    {
+        $this->text = $text;
+    }
+
     /**
      * @return TextValueObject
      */
@@ -66,13 +71,13 @@ class MessageEntity implements JsonSerializable
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed> 
      */
     public function jsonSerialize(): array
     {
         return [
             'id'          => $this->id,
-            'date_create' => $this->date_create,
+            'date_create' => $this->date_create->format(DATE_ATOM),
             'channel'     => $this->channel,
             'text'        => $this->text,
         ];

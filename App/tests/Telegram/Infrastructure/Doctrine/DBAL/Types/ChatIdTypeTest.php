@@ -3,15 +3,14 @@
 namespace Test\XGuard\Bot\Telegram\Infrastructure\Doctrine\DBAL\Types;
 
 use Doctrine\DBAL\Exception;
-use PHPUnit\Framework\TestCase;
-use Test\XGuard\Bot\InMemoryEntityManager;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Telegram\Domain\ValueObject\ChatIdValueObject;
 use XGuard\Bot\Telegram\Infrastructure\Doctrine\DBAL\Types\ChatIdType;
 
 /**
  *
  */
-final class ChatIdTypeTest extends TestCase
+final class ChatIdTypeTest extends AbstractTestCase
 {
 
     /**
@@ -22,10 +21,9 @@ final class ChatIdTypeTest extends TestCase
     {
 
 
-        $databasePlatform = (new InMemoryEntityManager())->getConnection()->getDatabasePlatform();
+        $databasePlatform = $this->mockedEntityManager->getConnection()->getDatabasePlatform();
         $chatIdType       = new ChatIdType();
         self::assertIsObject($chatIdType);
-        self::assertNotEmpty($chatIdType->getName());
         self::assertNotEmpty($chatIdType->getBindingType());
         self::assertNotEmpty(
             $chatIdType->convertToDatabaseValue(new ChatIdValueObject('chatId'), $databasePlatform)
@@ -45,7 +43,5 @@ final class ChatIdTypeTest extends TestCase
                 $databasePlatform
             )
         );
-        self::assertFalse($chatIdType->canRequireSQLConversion());
-        self::assertFalse($chatIdType->requiresSQLCommentHint($databasePlatform));
     }
 }

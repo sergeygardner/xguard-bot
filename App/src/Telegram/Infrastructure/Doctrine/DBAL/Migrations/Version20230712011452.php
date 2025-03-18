@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Telegram\Infrastructure\Doctrine\DBAL\Migrations;
 
 use Doctrine\DBAL\Schema\Schema;
@@ -39,7 +41,7 @@ final class Version20230712011452 extends AbstractMigration
                     channel_id      uuid    not null,
                     bot_id          uuid    not null
                 );       
-            '
+            ',
         );
     }
 

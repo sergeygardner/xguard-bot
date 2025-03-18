@@ -3,15 +3,14 @@
 namespace Test\XGuard\Bot\Facebook\Infrastructure\Doctrine\DBAL\Types;
 
 use Doctrine\DBAL\Exception;
-use PHPUnit\Framework\TestCase;
-use Test\XGuard\Bot\InMemoryEntityManager;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Facebook\Domain\ValueObject\TypeValueObject;
 use XGuard\Bot\Facebook\Infrastructure\Doctrine\DBAL\Types\TypeType;
 
 /**
  *
  */
-final class TypeTypeTest extends TestCase
+final class TypeTypeTest extends AbstractTestCase
 {
 
     /**
@@ -22,10 +21,9 @@ final class TypeTypeTest extends TestCase
     {
 
 
-        $databasePlatform = (new InMemoryEntityManager())->getConnection()->getDatabasePlatform();
+        $databasePlatform = $this->mockedEntityManager->getConnection()->getDatabasePlatform();
         $typeType         = new TypeType();
         self::assertIsObject($typeType);
-        self::assertNotEmpty($typeType->getName());
         self::assertNotEmpty($typeType->getBindingType());
         self::assertNotEmpty(
             $typeType->convertToDatabaseValue(new TypeValueObject('user'), $databasePlatform)
@@ -45,7 +43,5 @@ final class TypeTypeTest extends TestCase
                 $databasePlatform
             )
         );
-        self::assertFalse($typeType->canRequireSQLConversion());
-        self::assertFalse($typeType->requiresSQLCommentHint($databasePlatform));
     }
 }

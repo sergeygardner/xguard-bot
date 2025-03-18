@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Telegram\Domain\DTO;
 
 use JsonSerializable;
@@ -28,13 +30,13 @@ final class FileDTO implements JsonSerializable
         public readonly string $file_id,
         public readonly string $file_unique_id,
         public readonly ?int $file_size,
-        public readonly ?string $file_path
+        public readonly ?string $file_path,
     ) {
 
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed> 
      */
     public function jsonSerialize(): array
     {

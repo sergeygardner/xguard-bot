@@ -2,13 +2,13 @@
 
 namespace Test\XGuard\Bot\Facebook\Domain\Exception;
 
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Facebook\Domain\Exception\BotAggregateGetMessagesRuntimeException;
 
 /**
  *
  */
-final class BotAggregateGetMessagesRuntimeExceptionTest extends TestCase
+final class BotAggregateGetMessagesRuntimeExceptionTest extends AbstractTestCase
 {
 
     /**

@@ -3,19 +3,19 @@
 namespace Test\XGuard\Bot\Shared\Domain\DTO;
 
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Shared\Domain\DTO\CriteriaDTO;
 
 /**
  *
  */
-final class CriteriaDTOTest extends TestCase
+final class CriteriaDTOTest extends AbstractTestCase
 {
 
     /**
      * @return array[]
      */
-    public function dataProvider(): array
+    public static function dataProvider(): array
     {
         return [
             [
@@ -36,7 +36,7 @@ final class CriteriaDTOTest extends TestCase
     public function testConstruct(array $data): void
     {
         self::assertEquals(
-            json_encode([self::class, $data], JSON_THROW_ON_ERROR),
+            json_encode(['class' => self::class, 'value' => $data], JSON_THROW_ON_ERROR),
             json_encode(new CriteriaDTO(self::class, $data), JSON_THROW_ON_ERROR)
         );
     }

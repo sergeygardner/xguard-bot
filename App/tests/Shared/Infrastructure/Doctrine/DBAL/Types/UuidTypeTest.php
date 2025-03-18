@@ -3,15 +3,14 @@
 namespace Test\XGuard\Bot\Shared\Infrastructure\Doctrine\Types;
 
 use Doctrine\DBAL\Exception;
-use PHPUnit\Framework\TestCase;
-use Test\XGuard\Bot\InMemoryEntityManager;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Shared\Domain\ValueObject\UuidValueObject;
 use XGuard\Bot\Shared\Infrastructure\Doctrine\DBAL\Types\UuidType;
 
 /**
  *
  */
-final class UuidTypeTest extends TestCase
+final class UuidTypeTest extends AbstractTestCase
 {
 
     /**
@@ -21,10 +20,9 @@ final class UuidTypeTest extends TestCase
     public function testConstruct(): void
     {
 
-        $databasePlatform = (new InMemoryEntityManager())->getConnection()->getDatabasePlatform();
+        $databasePlatform = $this->mockedEntityManager->getConnection()->getDatabasePlatform();
         $uuidTypeType     = new UuidType();
         self::assertIsObject($uuidTypeType);
-        self::assertNotEmpty($uuidTypeType->getName());
         self::assertNotEmpty($uuidTypeType->getBindingType());
         self::assertNotEmpty(
             $uuidTypeType->convertToDatabaseValue(UuidValueObject::generate(), $databasePlatform)
@@ -48,7 +46,5 @@ final class UuidTypeTest extends TestCase
                 $databasePlatform
             )
         );
-        self::assertFalse($uuidTypeType->canRequireSQLConversion());
-        self::assertTrue($uuidTypeType->requiresSQLCommentHint($databasePlatform));
     }
 }

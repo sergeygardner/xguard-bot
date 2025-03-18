@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Domain\DTO;
 
 use DateTimeInterface;
@@ -31,13 +33,13 @@ class AdLabelDTO implements JsonSerializable
         public readonly ?AdAccountDTO $account,
         public readonly ?DateTimeInterface $created_time,
         public readonly string $name,
-        public readonly ?DateTimeInterface $updated_time
+        public readonly ?DateTimeInterface $updated_time,
     ) {
 
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed>
      */
     public function jsonSerialize(): array
     {

@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Domain\DTO;
 
 use DateTimeInterface;
@@ -48,7 +50,7 @@ class UserDTO implements JsonSerializable
      * @param string                     $middle_name                          [Core] The person's middle name
      * @param string                     $name                                 [Core][Default] The person's full name
      * @param string|null                $name_format                          The person's name formatted to correctly handle Chinese, Japanese, or Korean ordering
-     * @param PaymentPricepointsDTO|null $payment_pricepoints                  The person's payment pricepoints
+     * @param PaymentPricePointsDTO|null $payment_pricepoints The person's payment pricepoints
      * @param string|null                $political                            Returns no data as of April 4, 2018.
      * @param string|null                $profile_pic                          The profile of picture URL of the Messenger user. The URL will expire.
      * @param string|null                $quotes                               The person's favorite quotes
@@ -95,7 +97,7 @@ class UserDTO implements JsonSerializable
         public readonly string $middle_name,
         public readonly string $name,
         public readonly ?string $name_format,
-        public readonly ?PaymentPricepointsDTO $payment_pricepoints,
+        public readonly ?PaymentPricePointsDTO $payment_pricepoints,
         public readonly ?string $political,//deprecated
         public readonly ?string $profile_pic,
         public readonly ?string $quotes,
@@ -111,14 +113,14 @@ class UserDTO implements JsonSerializable
         public readonly ?DateTimeInterface $updated_time,//deprecated
         public readonly ?bool $verified,                 //deprecated
         public readonly ?VideoUploadLimitsDTO $video_upload_limits,
-        public readonly ?string $website//deprecated
+        public readonly ?string $website,//deprecated
     )
     {
 
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed> 
      */
     public function jsonSerialize(): array
     {

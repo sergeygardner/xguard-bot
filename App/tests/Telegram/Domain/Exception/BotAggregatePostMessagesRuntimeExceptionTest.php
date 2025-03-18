@@ -2,13 +2,13 @@
 
 namespace Test\XGuard\Bot\Telegram\Domain\Exception;
 
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Telegram\Domain\Exception\BotAggregatePostMessagesRuntimeException;
 
 /**
  *
  */
-final class BotAggregatePostMessagesRuntimeExceptionTest extends TestCase
+final class BotAggregatePostMessagesRuntimeExceptionTest extends AbstractTestCase
 {
 
     /**

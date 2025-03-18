@@ -2,13 +2,13 @@
 
 namespace Test\XGuard\Bot\Telegram\Infrastructure\Exception;
 
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Telegram\Infrastructure\Exception\RequestServiceException;
 
 /**
  *
  */
-final class RequestServiceExceptionTest extends TestCase
+final class RequestServiceExceptionTest extends AbstractTestCase
 {
 
     /**

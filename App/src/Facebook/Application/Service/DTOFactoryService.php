@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,12 +8,12 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Application\Service;
 
 use DateTimeImmutable;
 use DateTimeInterface;
-use Error;
-use Exception;
+use Throwable;
 use XGuard\Bot\Facebook\Domain\DTO\AdAccountDTO;
 use XGuard\Bot\Facebook\Domain\DTO\AdAccountPromotableObjectsDTO;
 use XGuard\Bot\Facebook\Domain\DTO\AdBidAdjustmentsDTO;
@@ -123,63 +124,78 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
         }
 
         return new AdSetDTO(
-            $adSet['id'],
-            $adSet['account_id'] ?? null,
-            $this->createDTOFromAdLabels($adSet['adlabels'] ?? null),
-            $this->createArrayOfEnum(DayPartEnum::class, $adSet['adset_schedule'] ?? null),
-            $adSet['asset_feed_id'] ?? null,
-            $this->checkArrayOfStrings(...($adSet['attribution_spec'] ?? [null])),
-            $this->createDTOFromAdBidAdjustments($adSet['bid_adjustments'] ?? null),
-            $adSet['bid_amount'] ?? null,
-            $this->createDTOFromAdCampaignBidConstraint($adSet['bid_constraints'] ?? null),
-            $this->checkArrayOfIntegers(...($adSet['bid_info'] ?? [null])),
-            $this->createEnum(BidStrategyEnum::class, $adSet['bid_strategy']),
-            $this->createEnum(BillingEventEnum::class, $adSet['billing_event']),
-            $adSet['budget_remaining'] ?? null,
-            $this->createDTOFromCampaign($adSet['campaign'] ?? null),
-            $this->createEnum(CampaignAttributionEnum::class, $adSet['campaign_attribution']),
-            $adSet['campaign_id'] ?? null,
-            $this->createEnum(ConfiguredStatusEnum::class, $adSet['configured_status']),
-            $this->createDTOFromContextualBundlingSpec($adSet['contextual_bundling_spec'] ?? null),
-            $this->createDateTimeImmutableFromDateTime($adSet['created_time'] ?? null),
-            $this->checkArrayOfStrings(...($adSet['creative_sequence'] ?? [null])),
-            $adSet['daily_budget'] ?? null,
-            $adSet['daily_min_spend_target'] ?? null,
-            $adSet['daily_spend_cap'] ?? null,
-            $adSet['destination_type'] ?? null,
-            $adSet['dsa_beneficiary'] ?? null,
-            $adSet['dsa_payor'] ?? null,
-            $this->createEnum(EffectiveStatusEnum::class, $adSet['effective_status']),
-            $this->createDateTimeImmutableFromDateTime($adSet['end_time'] ?? null),
-            $this->createDTOFromAdCampaignFrequencyControlSpecs($adSet['frequency_control_specs'] ?? null),
-            $adSet['instagram_actor_id'] ?? null,
-            $adSet['is_dynamic_creative'] ?? null,
-            $this->createDTOFromAdCampaignIssuesInfo($adSet['issues_info'] ?? null),
-            $this->createDTOFromAdCampaignLearningStageInfo($adSet['learning_stage_info'] ?? null),
-            $adSet['lifetime_budget'] ?? null,
-            $adSet['lifetime_imps'] ?? null,
-            $adSet['lifetime_min_spend_target'] ?? null,
-            $adSet['lifetime_spend_cap'] ?? null,
-            $adSet['multi_optimization_goal_weight'] ?? null,
-            $adSet['name'] ?? null,
-            $this->createEnum(OptimizationGoalEnum::class, $adSet['optimization_goal']),
-            $adSet['optimization_sub_event'] ?? null,
-            $this->checkArrayOfStrings(...($adSet['pacing_type'] ?? [null])),
-            $this->createDTOFromAdPromotedObject($adSet['promoted_object'] ?? null),
-            $this->createDTOFromAdRecommendations($adSet['recommendations'] ?? null),
-            $adSet['recurring_budget_semantics'] ?? null,
-            $adSet['review_feedback'] ?? null,
-            $adSet['rf_prediction_id'] ?? null,
-            $this->createDTOFromAdSet($adSet['source_adset'] ?? null),
-            $adSet['source_adset_id'] ?? null,
-            $this->createDateTimeImmutableFromDateTime($adSet['start_time'] ?? null),
-            $this->createEnum(ConfiguredStatusEnum::class, $adSet['status']),
-            $this->createDTOFromTargeting($adSet['targeting'] ?? null),
-            $this->checkArrayOfIntegers(...($adSet['targeting_optimization_types'] ?? [null])),
-            $this->checkArrayOfIntegers(...($adSet['time_based_ad_rotation_id_blocks'] ?? [null])),
-            $this->checkArrayOfIntegers(...($adSet['time_based_ad_rotation_intervals'] ?? [null])),
-            $this->createDateTimeImmutableFromDateTime($adSet['updated_time'] ?? null),
-            $adSet['use_new_app_click'] ?? null
+            id: $adSet['id'],
+            account_id: $adSet['account_id'] ?? null,
+            adlabels: $this->createDTOFromAdLabels($adSet['adlabels'] ?? null),
+            adset_schedule: $this->createArrayOfEnum(DayPartEnum::class, $adSet['adset_schedule'] ?? null),
+            asset_feed_id: $adSet['asset_feed_id'] ?? null,
+            attribution_spec: $this->checkArrayOfStrings(...($adSet['attribution_spec'] ?? [null])),
+            bid_adjustments: $this->createDTOFromAdBidAdjustments($adSet['bid_adjustments'] ?? null),
+            bid_amount: $adSet['bid_amount'] ?? null,
+            bid_constraints: $this->createDTOFromAdCampaignBidConstraint($adSet['bid_constraints'] ?? null),
+            bid_info: $this->checkArrayOfIntegers(...($adSet['bid_info'] ?? [null])),
+            bid_strategy: $this->createEnum(BidStrategyEnum::class, $adSet['bid_strategy']),
+            billing_event: $this->createEnum(BillingEventEnum::class, $adSet['billing_event']),
+            budget_remaining: $adSet['budget_remaining'] ?? null,
+            campaign: $this->createDTOFromCampaign($adSet['campaign'] ?? null),
+            campaign_attribution: $this->createEnum(CampaignAttributionEnum::class, $adSet['campaign_attribution']),
+            campaign_id: $adSet['campaign_id'] ?? null,
+            configured_status: $this->createEnum(ConfiguredStatusEnum::class, $adSet['configured_status']),
+            contextual_bundling_spec: $this->createDTOFromContextualBundlingSpec(
+                $adSet['contextual_bundling_spec'] ?? null,
+            ),
+            created_time: $this->createDateTimeImmutableFromDateTime($adSet['created_time'] ?? null),
+            creative_sequence: $this->checkArrayOfStrings(...($adSet['creative_sequence'] ?? [null])),
+            daily_budget: $adSet['daily_budget'] ?? null,
+            daily_min_spend_target: $adSet['daily_min_spend_target'] ?? null,
+            daily_spend_cap: $adSet['daily_spend_cap'] ?? null,
+            destination_type: $adSet['destination_type'] ?? null,
+            dsa_beneficiary: $adSet['dsa_beneficiary'] ?? null,
+            dsa_payor: $adSet['dsa_payor'] ?? null,
+            effective_status: $this->createEnum(EffectiveStatusEnum::class, $adSet['effective_status']),
+            end_time: $this->createDateTimeImmutableFromDateTime($adSet['end_time'] ?? null),
+            frequency_control_specs: $this->createDTOFromAdCampaignFrequencyControlSpecs(
+                $adSet['frequency_control_specs'] ?? null,
+            ),
+            instagram_actor_id: $adSet['instagram_actor_id'] ?? null,
+            is_dynamic_creative: $adSet['is_dynamic_creative'] ?? null,
+            issues_info: $this->createDTOFromAdCampaignIssuesInfo($adSet['issues_info'] ?? null),
+            learning_stage_info: $this->createDTOFromAdCampaignLearningStageInfo($adSet['learning_stage_info'] ?? null),
+            lifetime_budget: $adSet['lifetime_budget'] ?? null,
+            lifetime_imps: $adSet['lifetime_imps'] ?? null,
+            lifetime_min_spend_target: $adSet['lifetime_min_spend_target'] ?? null,
+            lifetime_spend_cap: $adSet['lifetime_spend_cap'] ?? null,
+            multi_optimization_goal_weight: $adSet['multi_optimization_goal_weight'] ?? null,
+            name: $adSet['name'] ?? null,
+            optimization_goal: $this->createEnum(OptimizationGoalEnum::class, $adSet['optimization_goal']),
+            optimization_sub_event: $adSet['optimization_sub_event'] ?? null,
+            pacing_type: $this->checkArrayOfStrings(...($adSet['pacing_type'] ?? [null])),
+            promoted_object: $this->createDTOFromAdPromotedObject($adSet['promoted_object'] ?? null),
+            recommendations: $this->createDTOFromAdRecommendations($adSet['recommendations'] ?? null),
+            recurring_budget_semantics: $adSet['recurring_budget_semantics'] ?? null,
+            review_feedback: $adSet['review_feedback'] ?? null,
+            rf_prediction_id: $adSet['rf_prediction_id'] ?? null,
+            source_adset: $this->createDTOFromAdSet($adSet['source_adset'] ?? null),
+            source_adset_id: $adSet['source_adset_id'] ?? null,
+            start_time: $this->createDateTimeImmutableFromDateTime($adSet['start_time'] ?? null),
+            status: $this->createEnum(ConfiguredStatusEnum::class, $adSet['status']),
+            targeting: $this->createDTOFromTargeting($adSet['targeting'] ?? null),
+            targeting_optimization_types: $this->checkArrayOfIntegers(
+                ...
+                ($adSet['targeting_optimization_types'] ?? [null]),
+            ),
+            time_based_ad_rotation_id_blocks: $this->checkArrayOfArrayOfIntegers(
+                (array_key_exists(
+                    'time_based_ad_rotation_id_blocks',
+                    $adSet,
+                ) ? $adSet['time_based_ad_rotation_id_blocks'] : [[null]]),
+            ),
+            time_based_ad_rotation_intervals: $this->checkArrayOfIntegers(
+                ...
+                ($adSet['time_based_ad_rotation_intervals'] ?? [null]),
+            ),
+            updated_time: $this->createDateTimeImmutableFromDateTime($adSet['updated_time'] ?? null),
+            use_new_app_click: $adSet['use_new_app_click'] ?? null,
         );
     }
 
@@ -199,7 +215,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
                 }
 
                 return $carry;
-            }
+            },
         );
     }
 
@@ -231,67 +247,75 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
         }
 
         return new AdAccountDTO(
-            $adAccount['id'],
-            $adAccount['account_id'],
-            $adAccount['account_status'] ?? null,
-            $this->createDTOFromAdAccountPromotableObjects($adAccount['ad_account_promotable_objects'] ?? null),
-            $adAccount['age'] ?? null,
-            $this->createDTOFromAgencyClientDeclaration($adAccount['agency_client_declaration'] ?? null),
-            $adAccount['amount_spent'] ?? null,
-            $this->createDTOFromAttributionSpec($adAccount['attribution_spec'] ?? null),
-            $adAccount['balance'] ?? null,
-            $this->createDTOFromBusiness($adAccount['business'] ?? null),
-            $adAccount['business_city'] ?? null,
-            $adAccount['business_country_code'] ?? null,
-            $adAccount['business_name'] ?? null,
-            $adAccount['business_state'] ?? null,
-            $adAccount['business_street'] ?? null,
-            $adAccount['business_street2'] ?? null,
-            $adAccount['business_zip'] ?? null,
-            $adAccount['can_create_brand_lift_study'] ?? null,
-            $this->checkArrayOfStrings(...($adAccount['capabilities'] ?? [null])),
-            $this->createDateTimeImmutableFromDateTime($adAccount['created_time']),
-            $adAccount['currency'] ?? null,
-            $adAccount['direct_deals_tos_accepted'] ?? null,
-            $adAccount['disable_reason'] ?? null,
-            $adAccount['end_advertiser'] ?? null,
-            $adAccount['end_advertiser_name'] ?? null,
-            $this->checkArrayOfStrings(...($adAccount['existing_customers'] ?? [null])),
-            $this->createDTOFromExtendedCreditInvoiceGroup($adAccount['extended_credit_invoice_group'] ?? null),
-            $this->createDTOFromDeliveryCheck($adAccount['failed_delivery_checks'] ?? null),
-            $adAccount['fb_entity'] ?? null,
-            $adAccount['funding_source'] ?? null,
-            $this->createDTOFromFundingSourceDetails($adAccount['funding_source_details'] ?? null),
-            $adAccount['has_migrated_permissions'] ?? null,
-            $adAccount['has_page_authorized_adaccount'] ?? null,
-            $adAccount['io_number'] ?? null,
-            $adAccount['is_attribution_spec_system_default'] ?? null,
-            $adAccount['is_direct_deals_enabled'] ?? null,
-            $adAccount['is_in_3ds_authorization_enabled_market'] ?? null,
-            $adAccount['is_notifications_enabled'] ?? null,
-            $adAccount['is_personal'] ?? null,
-            $adAccount['is_prepay_account'] ?? null,
-            $adAccount['is_tax_id_required'] ?? null,
-            $this->checkArrayOfIntegers(...($adAccount['line_numbers'] ?? [null])),
-            $adAccount['media_agency'] ?? null,
-            $adAccount['min_campaign_group_spend_cap'] ?? null,
-            $adAccount['min_daily_budget'] ?? null,
-            $adAccount['name'] ?? null,
-            $adAccount['offsite_pixels_tos_accepted'] ?? null,
-            $adAccount['owner'] ?? null,
-            $adAccount['partner'] ?? null,
-            $this->createDTOFromReachFrequencySpec($adAccount['rf_spec'] ?? null),
-            $adAccount['show_checkout_experience'] ?? null,
-            $adAccount['spend_cap'] ?? null,
-            $adAccount['tax_id'] ?? null,
-            $adAccount['tax_id_status'] ?? null,
-            $adAccount['tax_id_type'] ?? null,
-            $adAccount['timezone_id'],
-            $adAccount['timezone_name'] ?? null,
-            $adAccount['timezone_offset_hours_utc'] ?? null,
-            $this->checkArrayOfIntegers(...($adAccount['tos_accepted'] ?? [null])),
-            $this->checkArrayOfStrings(...($adAccount['user_tasks'] ?? [null])),
-            $this->checkArrayOfIntegers(...($adAccount['user_tos_accepted'] ?? [null])),
+            id: $adAccount['id'],
+            account_id: $adAccount['account_id'],
+            account_status: $adAccount['account_status'] ?? null,
+            ad_account_promotable_objects: $this->createDTOFromAdAccountPromotableObjects(
+                $adAccount['ad_account_promotable_objects'] ?? null,
+            ),
+            age: $adAccount['age'] ?? null,
+            agency_client_declaration: $this->createDTOFromAgencyClientDeclaration(
+                $adAccount['agency_client_declaration'] ?? null,
+            ),
+            amount_spent: $adAccount['amount_spent'] ?? null,
+            attribution_spec: $this->createDTOFromAttributionSpec($adAccount['attribution_spec'] ?? null),
+            balance: $adAccount['balance'] ?? null,
+            business: $this->createDTOFromBusiness($adAccount['business'] ?? null),
+            business_city: $adAccount['business_city'] ?? null,
+            business_country_code: $adAccount['business_country_code'] ?? null,
+            business_name: $adAccount['business_name'] ?? null,
+            business_state: $adAccount['business_state'] ?? null,
+            business_street: $adAccount['business_street'] ?? null,
+            business_street2: $adAccount['business_street2'] ?? null,
+            business_zip: $adAccount['business_zip'] ?? null,
+            can_create_brand_lift_study: $adAccount['can_create_brand_lift_study'] ?? null,
+            capabilities: $this->checkArrayOfStrings(...($adAccount['capabilities'] ?? [null])),
+            created_time: $this->createDateTimeImmutableFromDateTime($adAccount['created_time']),
+            currency: $adAccount['currency'] ?? null,
+            direct_deals_tos_accepted: $adAccount['direct_deals_tos_accepted'] ?? null,
+            disable_reason: $adAccount['disable_reason'] ?? null,
+            end_advertiser: $adAccount['end_advertiser'] ?? null,
+            end_advertiser_name: $adAccount['end_advertiser_name'] ?? null,
+            existing_customers: $this->checkArrayOfStrings(...($adAccount['existing_customers'] ?? [null])),
+            extended_credit_invoice_group: $this->createDTOFromExtendedCreditInvoiceGroup(
+                $adAccount['extended_credit_invoice_group'] ?? null,
+            ),
+            failed_delivery_checks: $this->createDTOFromDeliveryCheck($adAccount['failed_delivery_checks'] ?? null),
+            fb_entity: $adAccount['fb_entity'] ?? null,
+            funding_source: $adAccount['funding_source'] ?? null,
+            funding_source_details: $this->createDTOFromFundingSourceDetails(
+                $adAccount['funding_source_details'] ?? null,
+            ),
+            has_migrated_permissions: $adAccount['has_migrated_permissions'] ?? null,
+            has_page_authorized_adaccount: $adAccount['has_page_authorized_adaccount'] ?? null,
+            io_number: $adAccount['io_number'] ?? null,
+            is_attribution_spec_system_default: $adAccount['is_attribution_spec_system_default'] ?? null,
+            is_direct_deals_enabled: $adAccount['is_direct_deals_enabled'] ?? null,
+            is_in_3ds_authorization_enabled_market: $adAccount['is_in_3ds_authorization_enabled_market'] ?? null,
+            is_notifications_enabled: $adAccount['is_notifications_enabled'] ?? null,
+            is_personal: $adAccount['is_personal'] ?? null,
+            is_prepay_account: $adAccount['is_prepay_account'] ?? null,
+            is_tax_id_required: $adAccount['is_tax_id_required'] ?? null,
+            line_numbers: $this->checkArrayOfIntegers(...($adAccount['line_numbers'] ?? [null])),
+            media_agency: $adAccount['media_agency'] ?? null,
+            min_campaign_group_spend_cap: $adAccount['min_campaign_group_spend_cap'] ?? null,
+            min_daily_budget: $adAccount['min_daily_budget'] ?? null,
+            name: $adAccount['name'] ?? null,
+            offsite_pixels_tos_accepted: $adAccount['offsite_pixels_tos_accepted'] ?? null,
+            owner: $adAccount['owner'] ?? null,
+            partner: $adAccount['partner'] ?? null,
+            rf_spec: $this->createDTOFromReachFrequencySpec($adAccount['rf_spec'] ?? null),
+            show_checkout_experience: $adAccount['show_checkout_experience'] ?? null,
+            spend_cap: $adAccount['spend_cap'] ?? null,
+            tax_id: $adAccount['tax_id'] ?? null,
+            tax_id_status: $adAccount['tax_id_status'] ?? null,
+            tax_id_type: $adAccount['tax_id_type'] ?? null,
+            timezone_id: $adAccount['timezone_id'],
+            timezone_name: $adAccount['timezone_name'] ?? null,
+            timezone_offset_hours_utc: $adAccount['timezone_offset_hours_utc'] ?? null,
+            tos_accepted: $this->checkArrayOfIntegers(...($adAccount['tos_accepted'] ?? [null])),
+            user_tasks: $this->checkArrayOfStrings(...($adAccount['user_tasks'] ?? [null])),
+            user_tos_accepted: $this->checkArrayOfIntegers(...($adAccount['user_tos_accepted'] ?? [null])),
         );
     }
 
@@ -299,14 +323,14 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
      * @inheritDoc
      */
     public function createDTOFromAdAccountPromotableObjects(
-        ?array $adAccountPromotableObjects
+        ?array $adAccountPromotableObjects,
     ): ?AdAccountPromotableObjectsDTO {
         if (null === $adAccountPromotableObjects) {
             return null;
         }
 
         return new AdAccountPromotableObjectsDTO(
-            $adAccountPromotableObjects
+            $adAccountPromotableObjects,
         );
     }
 
@@ -331,21 +355,29 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $agencyClientDeclaration['client_street'],
             $agencyClientDeclaration['client_street2'],
             $agencyClientDeclaration['has_written_mandate_from_advertiser'],
-            $agencyClientDeclaration['is_client_paying_invoices']
+            $agencyClientDeclaration['is_client_paying_invoices'],
         );
     }
 
     /**
      * @inheritDoc
      */
-    public function createDTOFromAttributionSpec(?array $attributionSpec): ?AttributionSpecDTO
+    public function createDTOFromAttributionSpec(?array $attributionSpec): ?array
     {
         if (null === $attributionSpec) {
             return null;
         }
 
-        return new AttributionSpecDTO(
-            $attributionSpec
+        return array_reduce(
+            $attributionSpec,
+            static function (array $carry, ?array $item): array {
+                if (null !== $item) {
+                    $carry[] = new AttributionSpecDTO($item);
+                }
+
+                return $carry;
+            },
+            [],
         );
     }
 
@@ -362,10 +394,10 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $business['id'],
             $business['block_offline_analytics'] ?? null,
             $this->createDTOFromManagedPartnerBusiness(
-                $business['collaborative_ads_managed_partner_business_info'] ?? null
+                $business['collaborative_ads_managed_partner_business_info'] ?? null,
             ),
             $this->createDTOFromBusinessManagedPartnerEligibility(
-                $business['collaborative_ads_managed_partner_eligibility'] ?? null
+                $business['collaborative_ads_managed_partner_eligibility'] ?? null,
             ),
             $this->createDTOFromBusinessUserSystemUser($business['created_by'] ?? null),
             $this->createDateTimeImmutableFromDateTime($business['created_time'] ?? null),
@@ -382,7 +414,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $this->createDateTimeImmutableFromDateTime($business['updated_time'] ?? null),
             $business['verification_status'] ?? null,
             $business['vertical'] ?? null,
-            $business['vertical_id'] ?? null
+            $business['vertical_id'] ?? null,
         );
     }
 
@@ -402,14 +434,14 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
      * @inheritDoc
      */
     public function createDTOFromBusinessManagedPartnerEligibility(
-        ?array $businessManagedPartnerEligibility
+        ?array $businessManagedPartnerEligibility,
     ): ?BusinessManagedPartnerEligibilityDTO {
         if (null === $businessManagedPartnerEligibility) {
             return null;
         }
 
         return new BusinessManagedPartnerEligibilityDTO(
-            $businessManagedPartnerEligibility
+            $businessManagedPartnerEligibility,
         );
     }
 
@@ -417,7 +449,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
      * @inheritDoc
      */
     public function createDTOFromBusinessUserSystemUser(
-        ?array $businessUserSystemUser
+        ?array $businessUserSystemUser,
     ): null|BusinessUserDTO|SystemUserDTO {
         if (null === $businessUserSystemUser) {
             return null;
@@ -425,12 +457,10 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
 
         try {
             return $this->createDTOFromBusinessUser($businessUserSystemUser);
-        } catch (Error|Exception $eBusinessUser) {
-            // TODO catch the error or the exception
+        } catch (Throwable) {
             try {
                 return $this->createDTOFromSystemUser($businessUserSystemUser);
-            } catch (Error|Exception $eSystemUser) {
-                // TODO catch the error or the exception
+            } catch (Throwable) {
             }
         }
 
@@ -458,7 +488,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $businessUser['pending_email'] ?? null,
             $businessUser['role'] ?? null,
             $businessUser['title'] ?? null,
-            $businessUser['two_fac_status'] ?? null
+            $businessUser['two_fac_status'] ?? null,
         );
     }
 
@@ -472,31 +502,6 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
         }
 
         return new SystemUserDTO($systemUser);
-    }
-
-    /**
-     * @param mixed $datetime
-     *
-     * @return DateTimeInterface|null
-     */
-    private function createDateTimeImmutableFromDateTime(mixed $datetime): ?DateTimeInterface
-    {
-        $result = null;
-
-        try {
-            if (!empty($datetime)) {
-                if (is_numeric($datetime)) {
-                    $result = (new DateTimeImmutable)->setTimestamp($datetime);
-                } elseif (is_string($datetime)) {
-                    $result = new DateTimeImmutable($datetime);
-                }
-            }
-        } catch (Error|Exception $e) {
-            // TODO catch the error or the exception
-
-        }
-
-        return $result;
     }
 
     /**
@@ -594,12 +599,12 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $this->createDTOFromMessagingFeatureStatus($page['messaging_feature_status'] ?? null),
             $this->checkArrayOfStrings(...($page['messenger_ads_default_icebreakers'] ?? [null])),
             $this->createDTOFromMessengerDestinationPageWelcomeMessage(
-                $page['messenger_ads_default_page_welcome_message'] ?? null
+                $page['messenger_ads_default_page_welcome_message'] ?? null,
             ),
             $this->checkArrayOfStrings(...($page['messenger_ads_default_quick_replies'] ?? [null])),
             $this->createEnum(
                 MessengerAdsQuickRepliesTypeEnum::class,
-                $page['messenger_ads_quick_replies_type'] ?? null
+                $page['messenger_ads_quick_replies_type'] ?? null,
             ),
             $page['mission'] ?? null,
             $page['mpg'] ?? null,
@@ -657,7 +662,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $page['website'] ?? null,
             $page['were_here_count'] ?? null,
             $page['whatsapp_number'] ?? null,
-            $page['written_by'] ?? null
+                $page['written_by'] ?? null,
         );
     }
 
@@ -677,7 +682,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
                 }
 
                 return $carry;
-            }
+            },
         );
     }
 
@@ -694,7 +699,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $pageCategory['id'],
             $pageCategory['api_enum'],
             $this->createDTOFromPageCategories($pageCategory['fb_page_categories'] ?? null),
-            $pageCategory['name']
+            $pageCategory['name'],
         );
     }
 
@@ -735,15 +740,30 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
      * @inheritDoc
      */
     public function createDTOFromCopyrightAttributionInsights(
-        ?array $copyrightAttributionInsights
+        ?array $copyrightAttributionInsights,
     ): ?CopyrightAttributionInsightsDTO {
         if (null === $copyrightAttributionInsights) {
             return null;
         }
 
         return new CopyrightAttributionInsightsDTO(
-            $copyrightAttributionInsights
+            $copyrightAttributionInsights,
         );
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function checkArrayOfStrings(?string ...$arrayOfStrings): ?array
+    {
+        return array_reduce($arrayOfStrings, static function (?array $carry, ?string $item): ?array {
+            if (null !== $item) {
+                $carry   ??= [];
+                $carry[] = $item;
+            }
+
+            return $carry;
+        });
     }
 
     /**
@@ -760,7 +780,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $coverPhoto['cover_id'],
             $coverPhoto['offset_x'],
             $coverPhoto['offset_y'],
-            $coverPhoto['source']
+            $coverPhoto['source'],
         );
     }
 
@@ -829,7 +849,47 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $video['title'] ?? null,
             $video['universal_video_id'] ?? null,
             $this->createDateTimeImmutableFromDateTime($video['updated_time']),
-            $video['views'] ?? null
+                $video['views'] ?? null,
+        );
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function checkArrayOfIntegers(?int ...$arrayOfIntegers): ?array
+    {
+        return array_reduce(
+            $arrayOfIntegers,
+            static function (?array $carry, ?int $item): ?array {
+                if (null !== $item) {
+                    $carry   ??= [];
+                    $carry[] = $item;
+                }
+
+                return $carry;
+            },
+        );
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function checkArrayOfArrayOfIntegers(?array $arrayOfArrayOfIntegers): ?array
+    {
+        if ($arrayOfArrayOfIntegers === null) {
+            return null;
+        }
+
+        return array_reduce(
+            $arrayOfArrayOfIntegers,
+            function (?array $carry, ?array $item): ?array {
+                if (null !== $item) {
+                    $carry   ??= [];
+                    $carry[] = $this->checkArrayOfIntegers(...$item);
+                }
+
+                return $carry;
+            },
         );
     }
 
@@ -880,26 +940,6 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
     }
 
     /**
-     * @param string $enumClass
-     * @param mixed  $value
-     *
-     * @return mixed
-     */
-    private function createEnum(string $enumClass, mixed $value): mixed
-    {
-        if (null === $value || !enum_exists($enumClass)) {
-            return null;
-        }
-
-        try {
-            return constant($enumClass.'::'.$value);
-        } catch (Error|Exception $e) {
-            // TODO catch the error or the exception
-            return null;
-        }
-    }
-
-    /**
      * @inheritDoc
      */
     public function createDTOFromChildEvents(?array $childEvents): ?array
@@ -915,7 +955,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
                 }
 
                 return $carry;
-            }
+            },
         );
     }
 
@@ -929,7 +969,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
         }
 
         return new ChildEventDTO(
-            $childEvent
+            $childEvent,
         );
     }
 
@@ -972,7 +1012,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $location['region_id'] ?? null,
             $location['state'],
             $location['street'],
-            $location['zip']
+            $location['zip'],
         );
     }
 
@@ -992,7 +1032,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
                 }
 
                 return $carry;
-            }
+            },
         );
     }
 
@@ -1010,7 +1050,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $videoFormat['filter'],
             $videoFormat['height'],
             $videoFormat['picture'],
-            $videoFormat['width']
+            $videoFormat['width'],
         );
     }
 
@@ -1025,12 +1065,10 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
 
         try {
             return $this->createDTOFromUser($userPage);
-        } catch (Error|Exception $eBusinessUser) {
-            // TODO catch the error or the exception
+        } catch (Throwable) {
             try {
                 return $this->createDTOFromPage($userPage);
-            } catch (Error|Exception $eSystemUser) {
-                // TODO catch the error or the exception
+            } catch (Throwable) {
             }
         }
 
@@ -1091,7 +1129,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $this->createDateTimeImmutableFromDateTime($user['updated_time'] ?? null),
             $user['verified'] ?? null,
             $this->createDTOFromVideoUploadLimits($user['video_upload_limits'] ?? null),
-            $user['website'] ?? null
+            $user['website'] ?? null,
         );
     }
 
@@ -1106,7 +1144,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
 
         return new AgeRangeDTO(
             $ageRange['max'],
-            $ageRange['min']
+            $ageRange['min'],
         );
     }
 
@@ -1123,7 +1161,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $currency['currency_offset'],
             $currency['usd_exchange'],
             $currency['usd_exchange_inverse'],
-            $currency['user_currency']
+            $currency['user_currency'],
         );
     }
 
@@ -1143,7 +1181,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
                 }
 
                 return $carry;
-            }
+            },
         );
     }
 
@@ -1161,7 +1199,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $experience['description'],
             $experience['from'],
             $experience['name'],
-            $this->createDTOFromUsers($experience['with'])
+            $this->createDTOFromUsers($experience['with']),
         );
     }
 
@@ -1181,7 +1219,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
                 }
 
                 return $carry;
-            }
+            },
         );
     }
 
@@ -1236,7 +1274,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $privacy['description'],
             $privacy['friends'],
             $privacy['networks'],
-            $privacy['value']
+            $privacy['value'],
         );
     }
 
@@ -1251,8 +1289,24 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
 
         return new VideoStatusDTO(
             $videoStatus['processing_progress'],
-            $this->createEnum(VideoStatusEnum::class, $videoStatus['video_status'])
+            $this->createEnum(VideoStatusEnum::class, $videoStatus['video_status']),
         );
+    }
+
+    /**
+     * @param array<string, mixed>|null $map
+     *
+     * @return array<string, mixed> |string[]|null
+     */
+    public function checkArrayAsMap(?array $map): ?array
+    {
+        foreach ($map ?? [] as $key => $item) {
+            if (is_numeric($key) || !is_string($item)) {
+                return null;
+            }
+        }
+
+        return $map;
     }
 
     /**
@@ -1271,7 +1325,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
      * @inheritDoc
      */
     public function createDTOFromMessengerDestinationPageWelcomeMessage(
-        ?array $messengerDestinationPageWelcomeMessage
+        ?array $messengerDestinationPageWelcomeMessage,
     ): ?MessengerDestinationPageWelcomeMessageDTO {
         if (null === $messengerDestinationPageWelcomeMessage) {
             return null;
@@ -1292,7 +1346,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
         return new PageParkingDTO(
             $pageParking['lot'],
             $pageParking['street'],
-            $pageParking['valet']
+            $pageParking['valet'],
         );
     }
 
@@ -1311,34 +1365,6 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $pagePaymentOptions['discover'],
             $pagePaymentOptions['mastercard'],
             $pagePaymentOptions['visa'],
-        );
-    }
-
-    /**
-     * @param string $enumClass
-     * @param mixed  $value
-     *
-     * @return mixed
-     */
-    private function createArrayOfEnum(string $enumClass, ?array $value): mixed
-    {
-        if (null === $value || !enum_exists($enumClass)) {
-            return null;
-        }
-
-        return array_reduce(
-            $value,
-            function ($carry, mixed $item) use ($enumClass): ?array {
-                $result = $this->createEnum($enumClass, $item);
-
-                if (null !== $result) {
-                    $carry ??= [];
-
-                    $carry[] = $result;
-                }
-
-                return $carry;
-            }
         );
     }
 
@@ -1426,7 +1452,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $targeting['exclusions'] ?? null,
             $targeting['flexible_spec'] ?? null,
             $targeting['engagement_specs'] ?? null,
-            $targeting['excluded_engagement_specs'] ?? null
+                $targeting['excluded_engagement_specs'] ?? null,
         );
     }
 
@@ -1449,7 +1475,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $pageRestaurantServices['reserve'],
             $pageRestaurantServices['takeout'],
             $pageRestaurantServices['waiter'],
-            $pageRestaurantServices['walkins']
+            $pageRestaurantServices['walkins'],
         );
     }
 
@@ -1457,7 +1483,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
      * @inheritDoc
      */
     public function createDTOFromPageRestaurantSpecialties(
-        ?array $pageRestaurantSpecialties
+        ?array $pageRestaurantSpecialties,
     ): ?PageRestaurantSpecialtiesDTO {
         if (null === $pageRestaurantSpecialties) {
             return null;
@@ -1468,7 +1494,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $pageRestaurantSpecialties['coffee'],
             $pageRestaurantSpecialties['dinner'],
             $pageRestaurantSpecialties['drinks'],
-            $pageRestaurantSpecialties['lunch']
+            $pageRestaurantSpecialties['lunch'],
         );
     }
 
@@ -1483,7 +1509,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
 
         return new PageStartInfoDTO(
             $this->createDTOFromPageStartDate($pageStartInfo['date']),
-            $pageStartInfo['type']
+            $pageStartInfo['type'],
         );
     }
 
@@ -1499,7 +1525,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
         return new PageStartDateDTO(
             $pageStartDate['day'],
             $pageStartDate['month'],
-            $pageStartDate['year']
+            $pageStartDate['year'],
         );
     }
 
@@ -1519,7 +1545,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $voipInfo['is_callable_webrtc'],
             $voipInfo['is_pushable'],
             $voipInfo['reason_code'],
-            $voipInfo['reason_description']
+            $voipInfo['reason_description'],
         );
     }
 
@@ -1527,7 +1553,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
      * @inheritDoc
      */
     public function createDTOFromExtendedCreditInvoiceGroup(
-        ?array $extendedCreditInvoiceGroup
+        ?array $extendedCreditInvoiceGroup,
     ): ?ExtendedCreditInvoiceGroupDTO {
         if (null === $extendedCreditInvoiceGroup) {
             return null;
@@ -1553,21 +1579,29 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
         }
 
         return new ExtendedCreditEmailDTO(
-            $extendedCreditEmail
+            $extendedCreditEmail,
         );
     }
 
     /**
      * @inheritDoc
      */
-    public function createDTOFromDeliveryCheck(?array $deliveryCheck): ?DeliveryCheckDTO
+    public function createDTOFromDeliveryCheck(?array $deliveryCheck): ?array
     {
         if (null === $deliveryCheck) {
             return null;
         }
 
-        return new DeliveryCheckDTO(
-            $deliveryCheck
+        return array_reduce(
+            $deliveryCheck,
+            static function (array $carry, ?array $item): array {
+                if (null !== $item) {
+                    $carry[] = new DeliveryCheckDTO($item);
+                }
+
+                return $carry;
+            },
+            [],
         );
     }
 
@@ -1605,7 +1639,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
         }
 
         return new AdBidAdjustmentsDTO(
-            $adBidAdjustments
+            $adBidAdjustments,
         );
     }
 
@@ -1619,7 +1653,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
         }
 
         return new AdCampaignBidConstraintDTO(
-            $adCampaignBidConstraint
+            $adCampaignBidConstraint,
         );
     }
 
@@ -1633,7 +1667,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
         }
 
         return new CampaignDTO(
-            $campaign
+            $campaign,
         );
     }
 
@@ -1647,7 +1681,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
         }
 
         return new ContextualBundlingSpecDTO(
-            $contextualBundlingSpec
+            $contextualBundlingSpec,
         );
     }
 
@@ -1655,23 +1689,73 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
      * @inheritDoc
      */
     public function createDTOFromAdCampaignFrequencyControlSpecs(
-        ?array $adCampaignFrequencyControlSpecs
-    ): ?AdCampaignFrequencyControlSpecsDTO {
+        ?array $adCampaignFrequencyControlSpecs,
+    ): ?array
+    {
         if (null === $adCampaignFrequencyControlSpecs) {
             return null;
         }
 
-        return new AdCampaignFrequencyControlSpecsDTO(
-            $this->createEnum(AdCampaignFrequencyControlSpecsEnum::class, $adCampaignFrequencyControlSpecs['event']),
-            $adCampaignFrequencyControlSpecs['interval_days'],
-            $adCampaignFrequencyControlSpecs['max_frequency'],
+        return array_reduce(
+            $adCampaignFrequencyControlSpecs,
+            function (array $carry, array $item): array {
+                $result = $this->createDTOFromAdCampaignFrequencyControlSpec($item);
+
+                if (null !== $result) {
+                    $carry[] = $result;
+                }
+
+                return $carry;
+            },
+            [],
         );
     }
 
     /**
      * @inheritDoc
      */
-    public function createDTOFromAdCampaignIssuesInfo(?array $adCampaignIssuesInfo): ?AdCampaignIssuesInfoDTO
+    public function createDTOFromAdCampaignFrequencyControlSpec(
+        ?array $adCampaignFrequencyControlSpec,
+    ): ?AdCampaignFrequencyControlSpecsDTO {
+        if (null === $adCampaignFrequencyControlSpec) {
+            return null;
+        }
+
+        return new AdCampaignFrequencyControlSpecsDTO(
+            $this->createEnum(AdCampaignFrequencyControlSpecsEnum::class, $adCampaignFrequencyControlSpec['event']),
+            $adCampaignFrequencyControlSpec['interval_days'],
+            $adCampaignFrequencyControlSpec['max_frequency'],
+        );
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function createDTOFromAdCampaignIssuesInfo(?array $adCampaignIssuesInfo): ?array
+    {
+        if (null === $adCampaignIssuesInfo) {
+            return null;
+        }
+
+        return array_reduce(
+            $adCampaignIssuesInfo,
+            function (array $carry, array $item): array {
+                $result = $this->createDTOFromAdCampaignIssueInfo($item);
+
+                if (null !== $result) {
+                    $carry[] = $result;
+                }
+
+                return $carry;
+            },
+            [],
+        );
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function createDTOFromAdCampaignIssueInfo(?array $adCampaignIssuesInfo): ?AdCampaignIssuesInfoDTO
     {
         if (null === $adCampaignIssuesInfo) {
             return null;
@@ -1682,7 +1766,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $adCampaignIssuesInfo['error_message'],
             $adCampaignIssuesInfo['error_summary'],
             $adCampaignIssuesInfo['error_type'],
-            $adCampaignIssuesInfo['level']
+            $adCampaignIssuesInfo['level'],
         );
     }
 
@@ -1690,7 +1774,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
      * @inheritDoc
      */
     public function createDTOFromAdCampaignLearningStageInfo(
-        ?array $adCampaignLearningStageInfo
+        ?array $adCampaignLearningStageInfo,
     ): ?AdCampaignLearningStageInfoDTO {
         if (null === $adCampaignLearningStageInfo) {
             return null;
@@ -1700,7 +1784,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $this->checkArrayOfStrings(...$adCampaignLearningStageInfo['attribution_windows']),
             $adCampaignLearningStageInfo['conversions'],
             $adCampaignLearningStageInfo['last_sig_edit_ts'],
-            $this->createEnum(AdCampaignLearningStageInfoStatusEnum::class, $adCampaignLearningStageInfo['status'])
+            $this->createEnum(AdCampaignLearningStageInfoStatusEnum::class, $adCampaignLearningStageInfo['status']),
         );
     }
 
@@ -1731,7 +1815,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $adPromotedObject['place_page_set_id'],
             $adPromotedObject['product_catalog_id'],
             $adPromotedObject['product_set_id'],
-            $adPromotedObject['retention_days']
+            $adPromotedObject['retention_days'],
         );
     }
 
@@ -1751,7 +1835,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
                 }
 
                 return $carry;
-            }
+            },
         );
     }
 
@@ -1785,7 +1869,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
         }
 
         return new AdRecommendationDataDTO(
-            $adRecommendationData
+            $adRecommendationData,
         );
     }
 
@@ -1858,7 +1942,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $this->createDateTimeImmutableFromDateTime($post['updated_time'] ?? null),
             $this->createDTOFromUserPage($post['via'] ?? null),
             $post['video_buying_eligibility'] ?? null,
-            $post['width'] ?? null
+                $post['width'] ?? null,
         );
     }
 
@@ -1866,7 +1950,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
      * @inheritDoc
      */
     public function createDTOFromUserApplicationBusinessUser(
-        ?array $userApplicationBusinessUser
+        ?array $userApplicationBusinessUser,
     ): null|UserDTO|ApplicationDTO|BusinessUserDTO {
         if (null === $userApplicationBusinessUser) {
             return null;
@@ -1874,16 +1958,13 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
 
         try {
             return $this->createDTOFromApplication($userApplicationBusinessUser);
-        } catch (Error|Exception $eApplication) {
-            // TODO catch the error or the exception
+        } catch (Throwable) {
             try {
                 return $this->createDTOFromBusinessUser($userApplicationBusinessUser);
-            } catch (Error|Exception $eBusinessUser) {
-                // TODO catch the error or the exception
+            } catch (Throwable) {
                 try {
                     return $this->createDTOFromUser($userApplicationBusinessUser);
-                } catch (Error|Exception $eUser) {
-                    // TODO catch the error or the exception
+                } catch (Throwable) {
                 }
             }
         }
@@ -1976,7 +2057,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $application['user_support_email'] ?? null,
             $application['user_support_url'] ?? null,
             $application['website_url'] ?? null,
-            $application['weekly_active_users'] ?? null
+            $application['weekly_active_users'] ?? null,
         );
     }
 
@@ -1984,14 +2065,14 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
      * @inheritDoc
      */
     public function createDTOFromApplicationAppEventsConfig(
-        ?array $applicationAppEventsConfig
+        ?array $applicationAppEventsConfig,
     ): ?ApplicationAppEventsConfigDTO {
         if (null === $applicationAppEventsConfig) {
             return null;
         }
 
         return new ApplicationAppEventsConfigDTO(
-            $applicationAppEventsConfig
+            $applicationAppEventsConfig,
         );
     }
 
@@ -2011,7 +2092,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
                 }
 
                 return $carry;
-            }
+            },
         );
     }
 
@@ -2025,7 +2106,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
         }
 
         return new BindingDTO(
-            $binding
+            $binding,
         );
     }
 
@@ -2039,15 +2120,30 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
         }
 
         return new ApplicationSDKInfoDTO(
-            $applicationSDKInfo
+            $applicationSDKInfo,
         );
     }
 
     /**
      * @inheritDoc
      */
+    public function checkArrayOfBooleans(?bool ...$arrayOfBooleans): ?array
+    {
+        return array_reduce($arrayOfBooleans, static function (?array $carry, ?bool $item): ?array {
+            if (null !== $item) {
+                $carry   ??= [];
+                $carry[] = $item;
+            }
+
+            return $carry;
+        });
+    }
+
+    /**
+     * @inheritDoc
+     */
     public function createDTOFromApplicationObjectStoreURLs(
-        ?array $applicationObjectStoreURLs
+        ?array $applicationObjectStoreURLs,
     ): ?ApplicationObjectStoreURLsDTO {
         if (null === $applicationObjectStoreURLs) {
             return null;
@@ -2061,7 +2157,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $applicationObjectStoreURLs['instant_game'],
             $applicationObjectStoreURLs['itunes'],
             $applicationObjectStoreURLs['itunes_ipad'],
-            $applicationObjectStoreURLs['windows_10_store']
+            $applicationObjectStoreURLs['windows_10_store'],
         );
     }
 
@@ -2069,7 +2165,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
      * @inheritDoc
      */
     public function createDTOFromApplicationRestrictionInfo(
-        ?array $applicationRestrictionInfo
+        ?array $applicationRestrictionInfo,
     ): ?ApplicationRestrictionInfoDTO {
         if (null === $applicationRestrictionInfo) {
             return null;
@@ -2079,7 +2175,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $applicationRestrictionInfo['age'],
             $applicationRestrictionInfo['age_distribution'],
             $applicationRestrictionInfo['location'],
-            $applicationRestrictionInfo['type']
+            $applicationRestrictionInfo['type'],
         );
     }
 
@@ -2102,7 +2198,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $coordinate['tagged_uids'] ?? null,
             $coordinate['timestamp'] ?? null,
             $coordinate['message'] ?? null,
-            $coordinate['target_type'] ?? null
+                $coordinate['target_type'] ?? null,
         );
     }
 
@@ -2142,7 +2238,7 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
             $feedTargeting['ethnic_affinity'] ?? null,
             $feedTargeting['generation'] ?? null,
             $feedTargeting['fan_of'] ?? null,
-            $feedTargeting['relevant_until_ts'] ?? null
+                $feedTargeting['relevant_until_ts'] ?? null,
         );
     }
 
@@ -2183,63 +2279,72 @@ final class DTOFactoryService implements DTOFactoryServiceInterface
     }
 
     /**
-     * @inheritDoc
-     */
-    public function checkArrayOfStrings(?string ...$arrayOfStrings): ?array
-    {
-        return array_reduce($arrayOfStrings, static function (?array $carry, ?string $item): ?array {
-            if (null !== $item) {
-                $carry   ??= [];
-                $carry[] = $item;
-            }
-
-            return $carry;
-        });
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public function checkArrayOfIntegers(?int ...$arrayOfIntegers): ?array
-    {
-        return array_reduce($arrayOfIntegers, static function (?array $carry, ?int $item): ?array {
-            if (null !== $item) {
-                $carry   ??= [];
-                $carry[] = $item;
-            }
-
-            return $carry;
-        });
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public function checkArrayOfBooleans(?bool ...$arrayOfBooleans): ?array
-    {
-        return array_reduce($arrayOfBooleans, static function (?array $carry, ?bool $item): ?array {
-            if (null !== $item) {
-                $carry   ??= [];
-                $carry[] = $item;
-            }
-
-            return $carry;
-        });
-    }
-
-    /**
-     * @param array|null $map
+     * @param mixed $datetime
      *
-     * @return array|string[]|null
+     * @return DateTimeInterface|null
      */
-    public function checkArrayAsMap(?array $map): ?array
+    private function createDateTimeImmutableFromDateTime(mixed $datetime): ?DateTimeInterface
     {
-        foreach ($map ?? [] as $key => $item) {
-            if (is_numeric($key) || !is_string($item)) {
-                return null;
+        $result = null;
+
+        try {
+            if (!empty($datetime)) {
+                if (is_numeric($datetime)) {
+                    $result = (new DateTimeImmutable())->setTimestamp($datetime);
+                } elseif (is_string($datetime)) {
+                    $result = new DateTimeImmutable($datetime);
+                }
             }
+        } catch (Throwable) {
         }
 
-        return $map;
+        return $result;
+    }
+
+    /**
+     * @param string $enumClass
+     * @param mixed  $value
+     *
+     * @return mixed
+     */
+    private function createEnum(string $enumClass, mixed $value): mixed
+    {
+        if (null === $value || !enum_exists($enumClass)) {
+            return null;
+        }
+
+        try {
+            return constant($enumClass.'::'.$value);
+        } catch (Throwable) {
+            return null;
+        }
+    }
+
+    /**
+     * @param class-string                $enumClass
+     * @param array<int, string|int>|null $value
+     *
+     * @return mixed
+     */
+    private function createArrayOfEnum(string $enumClass, ?array $value): mixed
+    {
+        if (null === $value || !enum_exists($enumClass)) {
+            return null;
+        }
+
+        return array_reduce(
+            $value,
+            function ($carry, mixed $item) use ($enumClass): ?array {
+                $result = $this->createEnum($enumClass, $item);
+
+                if (null !== $result) {
+                    $carry ??= [];
+
+                    $carry[] = $result;
+                }
+
+                return $carry;
+            },
+        );
     }
 }

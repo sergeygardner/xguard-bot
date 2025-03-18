@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Telegram\UI;
 
 use Console_Table;
@@ -32,6 +34,8 @@ final class Bot extends AbstractCommand
 {
 
     /**
+     * @param array<string, mixed> $options
+     *
      * @throws \Doctrine\DBAL\Exception
      * @throws MissingMappingDriverImplementation|ORMException
      */
@@ -55,7 +59,7 @@ final class Bot extends AbstractCommand
                 [
                     'token' => new TokenValueObject($this->consoleOptionService->getToken()),
                     'name'  => new BotNameValueObject($this->consoleOptionService->getBotName()),
-                ]
+                ],
             );
 
             if (null === $channel) {
@@ -63,8 +67,8 @@ final class Bot extends AbstractCommand
                     new BotEntity(
                         UuidValueObject::generate(),
                         new TokenValueObject($this->consoleOptionService->getToken()),
-                        new BotNameValueObject($this->consoleOptionService->getBotName())
-                    )
+                        new BotNameValueObject($this->consoleOptionService->getBotName()),
+                    ),
                 );
                 $this->entityManager->flush();
             }
@@ -111,7 +115,7 @@ final class Bot extends AbstractCommand
                     'id'    => new UuidValueObject($this->consoleOptionService->getId()),
                     'token' => new TokenValueObject($this->consoleOptionService->getToken()),
                     'name'  => new BotNameValueObject($this->consoleOptionService->getBotName()),
-                ]
+                ],
             );
 
             if (null !== $channel) {
@@ -141,7 +145,7 @@ final class Bot extends AbstractCommand
                     'id'    => new UuidValueObject($this->consoleOptionService->getId()),
                     'token' => new TokenValueObject($this->consoleOptionService->getToken()),
                     'name'  => new BotNameValueObject($this->consoleOptionService->getBotName()),
-                ]
+                ],
             );
 
             if (null !== $channel) {

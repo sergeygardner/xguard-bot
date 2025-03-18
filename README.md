@@ -142,7 +142,7 @@ bin/bot facebook:channel_to_bot:update --id=<id> --channelId=<channelId> --newCh
 bin/bot facebook:channel_to_bot:delete --id=<id> --channelId=<channelId> --botId=<botId>
 ```
 
-- The Telegram command posts messages through the TelegramBot is
+- The Facebook command posts messages through the FacebookBot is
 
 ```sh
 bin/bot facebook:post:get --baseURI="https://graph.facebook.com/v17.0/<what>" --botName=<botName> --channelName=<channelName>
@@ -189,6 +189,7 @@ docker exec -ti xguard-service-bot-php sh
 
 ```sh
 XDEBUG_MODE=coverage vendor/phpunit/phpunit/phpunit --warm-coverage-cache --path-coverage --coverage-text --coverage-filter src/ tests/
+XDEBUG_MODE=coverage vendor/phpunit/phpunit/phpunit --log-junit=report/phpunit-report.xml --coverage-cobertura report/phpuint-covergae.xml --coverage-clover report/phpunit-clover.xml --coverage-text --color=never
 ```
 
 ## Migrations

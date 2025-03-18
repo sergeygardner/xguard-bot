@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Domain\DTO;
 
 use JsonSerializable;
@@ -20,7 +22,7 @@ abstract class AbstractUnknownTypeDTO implements JsonSerializable
 {
 
     /**
-     * @param array|null $value
+     * @param array<string, mixed>|null $value
      */
     public function __construct(public readonly ?array $value)
     {
@@ -60,7 +62,7 @@ abstract class AbstractUnknownTypeDTO implements JsonSerializable
     }
 
     /**
-     * @return array
+     * @return array<string, mixed>
      */
     public function jsonSerialize(): array
     {

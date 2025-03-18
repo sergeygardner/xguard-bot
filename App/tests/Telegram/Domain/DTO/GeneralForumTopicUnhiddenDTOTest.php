@@ -3,13 +3,13 @@
 namespace Test\XGuard\Bot\Telegram\Domain\DTO;
 
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Telegram\Application\Service\DTOFactoryService;
 
 /**
  *
  */
-final class GeneralForumTopicUnhiddenDTOTest extends TestCase
+final class GeneralForumTopicUnhiddenDTOTest extends AbstractTestCase
 {
 
     /**

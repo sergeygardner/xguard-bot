@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Domain\DTO;
 
 use DateTimeInterface;
@@ -61,13 +63,13 @@ class BusinessDTO implements JsonSerializable
         public readonly ?DateTimeInterface $updated_time,
         public readonly ?string $verification_status,
         public readonly ?string $vertical,
-        public readonly ?int $vertical_id
+        public readonly ?int $vertical_id,
     ) {
 
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed>
      */
     public function jsonSerialize(): array
     {

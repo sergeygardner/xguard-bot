@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Domain\DTO;
 
 use JsonSerializable;
@@ -36,13 +38,13 @@ class MailingAddressDTO implements JsonSerializable
         public readonly string $postal_code,
         public readonly string $region,
         public readonly string $street1,
-        public readonly string $street2
+        public readonly string $street2,
     ) {
 
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed> 
      */
     public function jsonSerialize(): array
     {

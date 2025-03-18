@@ -8,7 +8,7 @@ use Error;
 use Exception;
 use JsonException;
 use PHPUnit\Framework\ExpectationFailedException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use TypeError;
 use XGuard\Bot\Facebook\Application\Service\DTOFactoryService;
 use XGuard\Bot\Facebook\Domain\Enum\MessengerAdsQuickRepliesTypeEnum;
@@ -20,14 +20,14 @@ use XGuard\Bot\Facebook\Domain\Enum\VerificationStatusEnum;
 /**
  *
  */
-final class PageDTOTest extends TestCase
+final class PageDTOTest extends AbstractTestCase
 {
 
     /**
      * @return array[]
      * @throws Exception
      */
-    public function dataProvider(): array
+    public static function dataProvider(): array
     {
         return [
             [

@@ -3,15 +3,14 @@
 namespace Test\XGuard\Bot\Shared\Infrastructure\Doctrine\Types;
 
 use Doctrine\DBAL\Exception;
-use PHPUnit\Framework\TestCase;
-use Test\XGuard\Bot\InMemoryEntityManager;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Shared\Domain\ValueObject\ActionValueObject;
 use XGuard\Bot\Shared\Infrastructure\Doctrine\DBAL\Types\ActionType;
 
 /**
  *
  */
-final class ActionTypeTest extends TestCase
+final class ActionTypeTest extends AbstractTestCase
 {
 
     /**
@@ -21,10 +20,9 @@ final class ActionTypeTest extends TestCase
     public function testConstruct(): void
     {
 
-        $databasePlatform = (new InMemoryEntityManager())->getConnection()->getDatabasePlatform();
+        $databasePlatform = $this->mockedEntityManager->getConnection()->getDatabasePlatform();
         $actionTypeType   = new ActionType();
         self::assertIsObject($actionTypeType);
-        self::assertNotEmpty($actionTypeType->getName());
         self::assertNotEmpty($actionTypeType->getBindingType());
         self::assertNotEmpty(
             $actionTypeType->convertToDatabaseValue(new ActionValueObject('sent'), $databasePlatform)
@@ -44,7 +42,5 @@ final class ActionTypeTest extends TestCase
                 $databasePlatform
             )
         );
-        self::assertFalse($actionTypeType->canRequireSQLConversion());
-        self::assertFalse($actionTypeType->requiresSQLCommentHint($databasePlatform));
     }
 }

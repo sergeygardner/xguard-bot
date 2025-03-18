@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,13 +8,13 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Shared\Domain\ValueObject;
 
 use Assert\Assert;
 use Assert\LazyAssertion;
 use Assert\LazyAssertionException;
-use TypeError;
-use XGuard\Bot\Shared\DOmain\Exception\InvalidObjectValueException;
+use XGuard\Bot\Shared\Domain\Exception\InvalidObjectValueException;
 
 /**
  * @see     https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE
@@ -39,15 +40,10 @@ abstract class AbstractNumber implements ValueObjectInterface
      *
      * @param int|float $value
      *
-     * @throws TypeError
      * @throws InvalidObjectValueException
      */
     public function __construct(int|float $value)
     {
-        if (!is_int($value) && !is_float($value)) {
-            throw new TypeError();
-        }
-
         $this->value     = $value;
         $this->assertion = Assert::lazy();
 
@@ -61,7 +57,7 @@ abstract class AbstractNumber implements ValueObjectInterface
             throw new InvalidObjectValueException(
                 "Value is not valid number: '$value'",
                 E_USER_ERROR,
-                $exception
+                $exception,
             );
         }
     }
@@ -130,45 +126,4 @@ abstract class AbstractNumber implements ValueObjectInterface
     {
         return (string)$this->getValue();
     }
-
-    /**
-     * @param self $other
-     *
-     * @return static
-     */
-    public function add(self $other): self
-    {
-        return new static($this->value + $other->getValue());
-    }
-
-    /**
-     * @param self $other
-     *
-     * @return static
-     */
-    public function subtract(self $other): self
-    {
-        return new static($this->value - $other->getValue());
-    }
-
-    /**
-     * @param self $other
-     *
-     * @return static
-     */
-    public function divided(self $other): self
-    {
-        return new static($this->value / $other->getValue());
-    }
-
-    /**
-     * @param self $other
-     *
-     * @return static
-     */
-    public function multiply(self $other): self
-    {
-        return new static($this->value * $other->getValue());
-    }
-
 }

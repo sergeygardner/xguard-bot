@@ -7,7 +7,7 @@ use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\Psr7\Response;
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Shared\Domain\Entity\MessageEntity;
 use XGuard\Bot\Shared\Domain\ValueObject\BaseURIValueObject;
 use XGuard\Bot\Shared\Domain\ValueObject\ChannelNameValueObject;
@@ -24,13 +24,13 @@ use XGuard\Bot\Telegram\Infrastructure\Service\RequestURIService;
 /**
  *
  */
-final class GuzzleRequestServiceTest extends TestCase
+final class GuzzleRequestServiceTest extends AbstractTestCase
 {
 
     /**
      * @return array
      */
-    public function dataProvider(): array
+    public static function dataProvider(): array
     {
         return [
             [
@@ -72,7 +72,7 @@ final class GuzzleRequestServiceTest extends TestCase
             ),
             new RequestURIService(new BaseURIValueObject('https://test.me'), new TokenValueObject('token')),
             new RequestBodyService(),
-            new DTOFactoryService
+            new DTOFactoryService()
         );
 
         $channelEntity = new ChannelEntity(
@@ -83,7 +83,7 @@ final class GuzzleRequestServiceTest extends TestCase
 
         $messageEntity = new MessageEntity(
             UuidValueObject::generate(),
-            new DateTimeImmutable,
+            new DateTimeImmutable(),
             UuidValueObject::generate(),
             new TextValueObject('channelName'),
         );

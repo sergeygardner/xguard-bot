@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Telegram\UI;
 
 use Doctrine\DBAL\Types\DateTimeImmutableType;
@@ -20,7 +22,6 @@ use XGuard\Bot\Shared\Domain\DTO\CriteriaDTO;
 use XGuard\Bot\Shared\Domain\ValueObject\BaseURIValueObject;
 use XGuard\Bot\Shared\Domain\ValueObject\BotNameValueObject;
 use XGuard\Bot\Shared\Domain\ValueObject\ChannelNameValueObject;
-use XGuard\Bot\Shared\Domain\ValueObject\TokenValueObject;
 use XGuard\Bot\Shared\Domain\ValueObject\UuidValueObject;
 use XGuard\Bot\Shared\Infrastructure\Doctrine\DBAL\Types\ActionType;
 use XGuard\Bot\Shared\Infrastructure\Doctrine\DBAL\Types\BotNameType;
@@ -32,6 +33,7 @@ use XGuard\Bot\Shared\Infrastructure\Doctrine\Repository\MessageActionRepository
 use XGuard\Bot\Shared\Infrastructure\Doctrine\Repository\MessageRepository;
 use XGuard\Bot\Shared\UI\AbstractCommand;
 use XGuard\Bot\Telegram\Application\Service\DTOFactoryService;
+use XGuard\Bot\Telegram\Domain\Bags\MessagesBag;
 use XGuard\Bot\Telegram\Infrastructure\Doctrine\Aggregate\BotAggregate;
 use XGuard\Bot\Telegram\Infrastructure\Doctrine\DBAL\Types\ChatIdType;
 use XGuard\Bot\Telegram\Infrastructure\Doctrine\DBAL\Types\TokenType;
@@ -49,6 +51,7 @@ final class Message extends AbstractCommand
 {
 
     /**
+     * @param array<string, mixed> $options
      *
      * @throws \Doctrine\DBAL\Exception|MissingMappingDriverImplementation|ORMException
      */
@@ -83,34 +86,43 @@ final class Message extends AbstractCommand
                         BotRepository::class,
                         [
                             'name' => new BotNameValueObject($this->consoleOptionService->getBotName()),
-                        ]
+                        ],
                     ),
                     new CriteriaDTO(
                         ChannelRepository::class,
                         [
                             'name' => new ChannelNameValueObject($this->consoleOptionService->getChannelName()),
-                        ]
-                    )
+                        ],
+                    ),
                 ),
                 new GuzzleRequestService(
                     new Client(),
                     new RequestURIService(
-                        new BaseURIValueObject($this->consoleOptionService->getBaseURI())
+                        new BaseURIValueObject($this->consoleOptionService->getBaseURI()),
                     ),
                     new RequestBodyService(),
-                    new DTOFactoryService()
+                    new DTOFactoryService(),
                 ),
-                $this->entityManager
             );
+
+            $botEntity          = $botAggregate->findBotEntity();
+            $channelEntity      = $botAggregate->findChannelEntity();
+            $channelToBotEntity = $botAggregate->findChannelToBotEntity($botEntity);
+            $messageActions     = $botAggregate->findMessageActions($channelToBotEntity);
+            $messages           = $botAggregate->findMessages(...$messageActions);
+            $messageBag         = new MessagesBag();
+
+            $messageBag->setMessageActionEntities(...$messageActions);
+            $messageBag->setMessageEntities(...$messages);
 
             $botAggregate
                 ->requestService
-                ->requestURIService
+                ->getRequestURIService()
                 ->setToken(
-                    new TokenValueObject($botAggregate->botEntity->getToken()->getValue())
+                    $botEntity->getToken(),
                 );
 
-            $botAggregate->launchPostMessages();
+            $botAggregate->launchPostMessages($channelEntity, $messageBag);
         } catch (Error|Exception $e) {
             echo PHP_EOL,
             $e->getMessage(),

@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Domain\Entity;
 
 use JsonSerializable;
@@ -28,7 +30,7 @@ class BotEntity implements JsonSerializable
         private readonly UuidValueObject $id,
         private ClientIdValueObject $client_id,
         private ClientSecretValueObject $client_secret,
-        private BotNameValueObject $name
+        private BotNameValueObject $name,
     ) {
 
     }
@@ -90,7 +92,7 @@ class BotEntity implements JsonSerializable
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed> 
      */
     public function jsonSerialize(): array
     {

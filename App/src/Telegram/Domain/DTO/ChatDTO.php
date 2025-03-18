@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Telegram\Domain\DTO;
 
 use JsonSerializable;
@@ -26,7 +28,7 @@ final class ChatDTO implements JsonSerializable
      * @param string|null             $last_name                                  Optional. Last name of the other party in a private chat
      * @param bool|null               $is_forum                                   Optional. True, if the supergroup chat is a forum (has topics enabled)
      * @param ChatPhotoDTO|null       $photo                                      Optional. Chat photo. Returned only in getChat.
-     * @param array|null              $active_usernames                           Optional. If non-empty, the list of all active chat usernames; for private chats, supergroups and channels. Returned only in getChat.
+     * @param array<string, mixed>|null $active_usernames                         Optional. If non-empty, the list of all active chat usernames; for private chats, supergroups and channels. Returned only in getChat.
      * @param string|null             $emoji_status_custom_emoji_id               Optional. Custom emoji identifier of emoji status of the other party in a private chat. Returned only in getChat.
      * @param string|null             $bio                                        Optional. Bio of the other party in a private chat. Returned only in getChat.
      * @param bool|null               $has_private_forwards                       Optional. True, if privacy settings of the other party in the private chat allows to use tg://user?id=<user_id> links only in chats with the user. Returned only in getChat.
@@ -82,7 +84,7 @@ final class ChatDTO implements JsonSerializable
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed> 
      */
     public function jsonSerialize(): array
     {

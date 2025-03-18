@@ -2,12 +2,16 @@
 
 namespace Test\XGuard\Bot\Telegram\UI;
 
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 
 /**
  *
  */
-final class ChannelTest extends TestCase
+final class ChannelTest extends AbstractTestCase
 {
 
+    public function test_construct(): void
+    {
+        $this->markTestSkipped();
+    }
 }

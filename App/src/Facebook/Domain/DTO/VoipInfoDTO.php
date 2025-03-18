@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Domain\DTO;
 
 use JsonSerializable;
@@ -34,13 +36,13 @@ class VoipInfoDTO implements JsonSerializable
         public readonly bool $is_callable_webrtc,
         public readonly bool $is_pushable,
         public readonly int $reason_code,
-        public readonly string $reason_description
+        public readonly string $reason_description,
     ) {
 
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed> 
      */
     public function jsonSerialize(): array
     {

@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Telegram\Domain\DTO;
 
 use JsonSerializable;
@@ -20,7 +22,7 @@ final class PollDTO implements JsonSerializable
     /**
      * @param string                  $id                      Unique poll identifier
      * @param string                  $question                Poll question, 1-300 characters
-     * @param PollOptionDTO[]         $options                 List of poll options
+     * @param array<int, PollOptionDTO> $options List of poll options
      * @param int                     $total_voter_count       Total number of users that voted in the poll
      * @param bool                    $is_closed               True, if the poll is closed
      * @param bool                    $is_anonymous            True, if the poll is anonymous
@@ -45,13 +47,13 @@ final class PollDTO implements JsonSerializable
         public readonly ?string $explanation,
         public readonly ?array $explanation_entities,
         public readonly ?int $open_period,
-        public readonly ?int $close_date
+        public readonly ?int $close_date,
     ) {
 
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed> 
      */
     public function jsonSerialize(): array
     {

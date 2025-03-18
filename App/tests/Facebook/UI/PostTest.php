@@ -2,12 +2,16 @@
 
 namespace Test\XGuard\Bot\Facebook\UI;
 
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 
 /**
  *
  */
-final class PostTest extends TestCase
+final class PostTest extends AbstractTestCase
 {
 
+    public function test_construct(): void
+    {
+        $this->markTestSkipped();
+    }
 }

@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Infrastructure\Service;
 
 use GuzzleHttp\Client;
@@ -32,9 +34,24 @@ final class GuzzleRequestService implements RequestServiceInterface
         public readonly Client $client,
         public readonly RequestURIServiceInterface $requestURIService,
         public readonly DTOFactoryServiceInterface $DTOFactoryService,
-        public readonly AuthenticationServiceInterface $authenticationService
+        public readonly AuthenticationServiceInterface $authenticationService,
     ) {
+    }
 
+    /**
+     * @inheritDoc
+     */
+    public function getRequestURIService(): RequestURIServiceInterface
+    {
+        return $this->requestURIService;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getAuthenticationService(): AuthenticationServiceInterface
+    {
+        return $this->authenticationService;
     }
 
     /**
@@ -47,12 +64,12 @@ final class GuzzleRequestService implements RequestServiceInterface
 
                 json_decode(
                     $this->client->get(
-                        (string)$this->requestURIService->getMessages($channelEntity)
+                        (string)$this->requestURIService->getMessages($channelEntity),
                     )
                         ->getBody()->getContents(),
                     true,
                     512,
-                    JSON_THROW_ON_ERROR
+                    JSON_THROW_ON_ERROR,
                 )['data'] ?? [],
                 function (array $carry, array $item): array {
                     $post = $this->DTOFactoryService->createDTOFromPost($item);
@@ -63,7 +80,7 @@ final class GuzzleRequestService implements RequestServiceInterface
 
                     return $carry;
                 },
-                []
+                [],
             );
         } catch (GuzzleException|JsonException $e) {
             throw new RequestServiceException($e->getMessage(), $e->getCode(), $e);

@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Shared\Infrastructure\Service;
 
 /**
@@ -16,7 +18,7 @@ final class ConsoleOptionService
 {
 
     /**
-     * @param array $options
+     * @param array<string, mixed> $options
      *
      * @example [SHORT_OPTIONS_AND_LONG_OPTIONS]
      * @see     https://php.net/manual/en/function.getopt.php
@@ -224,5 +226,15 @@ final class ConsoleOptionService
     public function getNewChatId(): string
     {
         return $this->options['newChatId'] ?? $this->options['chatId'] ?? 'newChatId';
+    }
+
+    public function getAction(): string
+    {
+        return $this->options['action'] ?? $this->options['action'] ?? 'action';
+    }
+
+    public function getText(): string
+    {
+        return $this->options['text'] ?? $this->options['text'] ?? 'text';
     }
 }

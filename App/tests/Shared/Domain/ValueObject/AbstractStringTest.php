@@ -3,13 +3,13 @@
 namespace Test\XGuard\Bot\Shared\Domain\ValueObject;
 
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Shared\Domain\ValueObject\AbstractString;
 
 /**
  *
  */
-class AbstractStringTest extends TestCase
+class AbstractStringTest extends AbstractTestCase
 {
 
     /**

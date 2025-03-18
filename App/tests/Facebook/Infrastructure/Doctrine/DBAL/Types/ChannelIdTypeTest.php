@@ -3,15 +3,14 @@
 namespace Test\XGuard\Bot\Facebook\Infrastructure\Doctrine\DBAL\Types;
 
 use Doctrine\DBAL\Exception;
-use PHPUnit\Framework\TestCase;
-use Test\XGuard\Bot\InMemoryEntityManager;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Facebook\Domain\ValueObject\ChannelIdValueObject;
 use XGuard\Bot\Facebook\Infrastructure\Doctrine\DBAL\Types\ChannelIdType;
 
 /**
  *
  */
-final class ChannelIdTypeTest extends TestCase
+final class ChannelIdTypeTest extends AbstractTestCase
 {
 
     /**
@@ -20,12 +19,9 @@ final class ChannelIdTypeTest extends TestCase
      */
     public function testConstruct(): void
     {
-
-
-        $databasePlatform = (new InMemoryEntityManager())->getConnection()->getDatabasePlatform();
+        $databasePlatform = $this->mockedEntityManager->getConnection()->getDatabasePlatform();
         $channelIdType    = new ChannelIdType();
         self::assertIsObject($channelIdType);
-        self::assertNotEmpty($channelIdType->getName());
         self::assertNotEmpty($channelIdType->getBindingType());
         self::assertNotEmpty(
             $channelIdType->convertToDatabaseValue(new ChannelIdValueObject('channelId'), $databasePlatform)
@@ -45,7 +41,5 @@ final class ChannelIdTypeTest extends TestCase
                 $databasePlatform
             )
         );
-        self::assertFalse($channelIdType->canRequireSQLConversion());
-        self::assertFalse($channelIdType->requiresSQLCommentHint($databasePlatform));
     }
 }

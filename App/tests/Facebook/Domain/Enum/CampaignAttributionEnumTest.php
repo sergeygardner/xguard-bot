@@ -3,13 +3,13 @@
 namespace Test\XGuard\Bot\Facebook\Domain\Enum;
 
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Facebook\Domain\Enum\CampaignAttributionEnum;
 
 /**
  *
  */
-final class CampaignAttributionEnumTest extends TestCase
+final class CampaignAttributionEnumTest extends AbstractTestCase
 {
 
     /**

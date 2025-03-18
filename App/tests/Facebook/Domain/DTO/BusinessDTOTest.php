@@ -7,20 +7,20 @@ use DateTime;
 use Exception;
 use JsonException;
 use PHPUnit\Framework\ExpectationFailedException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Facebook\Application\Service\DTOFactoryService;
 
 /**
  *
  */
-final class BusinessDTOTest extends TestCase
+final class BusinessDTOTest extends AbstractTestCase
 {
 
     /**
      * @return array[]
      * @throws Exception
      */
-    public function dataProvider(): array
+    public static function dataProvider(): array
     {
         return [
             [

@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Telegram\Application\Service;
 
 use XGuard\Bot\Telegram\Domain\DTO\AnimationDTO;
@@ -68,149 +70,149 @@ interface DTOFactoryServiceInterface
 {
 
     /**
-     * @param array $message
+     * @param array<string, mixed> $message
      *
      * @return MessageDTO|null
      */
     public function createDTOFromMessage(array $message): ?MessageDTO;
 
     /**
-     * @param array|null $user
+     * @param array<string, mixed>|null $user
      *
      * @return UserDTO|null
      */
     public function createDTOFromUser(?array $user): ?UserDTO;
 
     /**
-     * @param array|null $chat
+     * @param array<string, mixed>|null $chat
      *
      * @return ChatDTO|null
      */
     public function createDTOFromChat(?array $chat): ?ChatDTO;
 
     /**
-     * @param array|null $messageEntities
+     * @param array<string, mixed>|null $messageEntities
      *
-     * @return array|null
+     * @return array<int, MessageEntityDTO|null>|null
      */
     public function createDTOFromMessageEntities(?array $messageEntities): ?array;
 
     /**
-     * @param array|null $messageEntity
+     * @param array<string, mixed>|null $messageEntity
      *
      * @return MessageEntityDTO|null
      */
     public function createDTOFromMessageEntity(?array $messageEntity): ?MessageEntityDTO;
 
     /**
-     * @param array|null $animation
+     * @param array<string, mixed>|null $animation
      *
      * @return AnimationDTO|null
      */
     public function createDTOFromAnimation(?array $animation): ?AnimationDTO;
 
     /**
-     * @param array|null $audio
+     * @param array<string, mixed>|null $audio
      *
      * @return AudioDTO|null
      */
     public function createDTOFromAudio(?array $audio): ?AudioDTO;
 
     /**
-     * @param array|null $document
+     * @param array<string, mixed>|null $document
      *
      * @return DocumentDTO|null
      */
     public function createDTOFromDocument(?array $document): ?DocumentDTO;
 
     /**
-     * @param array|null $photoSizes
+     * @param array<string, mixed>|null $photoSizes
      *
-     * @return array|null
+     * @return array<int, PhotoSizeDTO|null>|null
      */
     public function createDTOFromPhotoSizes(?array $photoSizes): ?array;
 
     /**
-     * @param array|null $photoSize
+     * @param array<string, mixed>|null $photoSize
      *
      * @return PhotoSizeDTO|null
      */
     public function createDTOFromPhotoSize(?array $photoSize): ?PhotoSizeDTO;
 
     /**
-     * @param array|null $sticker
+     * @param array<string, mixed>|null $sticker
      *
      * @return StickerDTO|null
      */
     public function createDTOFromSticker(?array $sticker): ?StickerDTO;
 
     /**
-     * @param array|null $video
+     * @param array<string, mixed>|null $video
      *
      * @return VideoDTO|null
      */
     public function createDTOFromVideo(?array $video): ?VideoDTO;
 
     /**
-     * @param array|null $videoNote
+     * @param array<string, mixed>|null $videoNote
      *
      * @return VideoNoteDTO|null
      */
     public function createDTOFromVideoNote(?array $videoNote): ?VideoNoteDTO;
 
     /**
-     * @param array|null $voice
+     * @param array<string, mixed>|null $voice
      *
      * @return VoiceDTO|null
      */
     public function createDTOFromVoice(?array $voice): ?VoiceDTO;
 
     /**
-     * @param array|null $contact
+     * @param array<string, mixed>|null $contact
      *
      * @return ContactDTO|null
      */
     public function createDTOFromContact(?array $contact): ?ContactDTO;
 
     /**
-     * @param array|null $dice
+     * @param array<string, mixed>|null $dice
      *
      * @return DiceDTO|null
      */
     public function createDTOFromDice(?array $dice): ?DiceDTO;
 
     /**
-     * @param array|null $game
+     * @param array<string, mixed>|null $game
      *
      * @return GameDTO|null
      */
     public function createDTOFromGame(?array $game): ?GameDTO;
 
     /**
-     * @param array|null $poll
+     * @param array<string, mixed>|null $poll
      *
      * @return PollDTO|null
      */
     public function createDTOFromPoll(?array $poll): ?PollDTO;
 
     /**
-     * @param array|null $venue
+     * @param array<string, mixed>|null $venue
      *
      * @return VenueDTO|null
      */
     public function createDTOFromVenue(?array $venue): ?VenueDTO;
 
     /**
-     * @param array|null $location
+     * @param array<string, mixed>|null $location
      *
      * @return LocationDTO|null
      */
     public function createDTOFromLocation(?array $location): ?LocationDTO;
 
     /**
-     * @param array|null $users
+     * @param array<string, mixed>|null $users
      *
-     * @return array|null
+     * @return array<int, UserDTO|null>|null
      */
     public function createDTOFromUsers(?array $users): ?array;
 
@@ -219,260 +221,260 @@ interface DTOFactoryServiceInterface
      *
      * @return MessageAutoDeleteTimerChangedDTO|null
      */
-    public function createDTOFromMessageAutoDeleteTimerChanged(?int $messageAutoDeleteTimerChanged
+    public function createDTOFromMessageAutoDeleteTimerChanged(?int $messageAutoDeleteTimerChanged,
     ): ?MessageAutoDeleteTimerChangedDTO;
 
     /**
-     * @param array|null $invoice
+     * @param array<string, mixed>|null $invoice
      *
      * @return InvoiceDTO|null
      */
     public function createDTOFromInvoice(?array $invoice): ?InvoiceDTO;
 
     /**
-     * @param array|null $successfulPayment
+     * @param array<string, mixed>|null $successfulPayment
      *
      * @return SuccessfulPaymentDTO|null
      */
     public function createDTOFromSuccessfulPayment(?array $successfulPayment): ?SuccessfulPaymentDTO;
 
     /**
-     * @param array|null $writeAccessAllowed
+     * @param array<string, mixed>|null $writeAccessAllowed
      *
      * @return WriteAccessAllowedDTO|null
      */
     public function createDTOFromWriteAccessAllowed(?array $writeAccessAllowed): ?WriteAccessAllowedDTO;
 
     /**
-     * @param array|null $passportData
+     * @param array<string, mixed>|null $passportData
      *
      * @return PassportDataDTO|null
      */
     public function createDTOFromPassportData(?array $passportData): ?PassportDataDTO;
 
     /**
-     * @param array|null $proximityAlertTriggered
+     * @param array<string, mixed>|null $proximityAlertTriggered
      *
      * @return ProximityAlertTriggeredDTO|null
      */
     public function createDTOFromProximityAlertTriggered(?array $proximityAlertTriggered): ?ProximityAlertTriggeredDTO;
 
     /**
-     * @param array|null $forumTopicCreated
+     * @param array<string, mixed>|null $forumTopicCreated
      *
      * @return ForumTopicCreatedDTO|null
      */
     public function createDTOFromForumTopicCreated(?array $forumTopicCreated): ?ForumTopicCreatedDTO;
 
     /**
-     * @param array|null $forumTopicEdited
+     * @param array<string, mixed>|null $forumTopicEdited
      *
      * @return ForumTopicEditedDTO|null
      */
     public function createDTOFromForumTopicEdited(?array $forumTopicEdited): ?ForumTopicEditedDTO;
 
     /**
-     * @param array|null $forumTopicClosed
+     * @param array<string, mixed>|null $forumTopicClosed
      *
      * @return ForumTopicClosedDTO|null
      */
     public function createDTOFromForumTopicClosed(?array $forumTopicClosed): ?ForumTopicClosedDTO;
 
     /**
-     * @param array|null $forumTopicReopened
+     * @param array<string, mixed>|null $forumTopicReopened
      *
      * @return ForumTopicReopenedDTO|null
      */
     public function createDTOFromForumTopicReopened(?array $forumTopicReopened): ?ForumTopicReopenedDTO;
 
     /**
-     * @param array|null $generalForumTopicHidden
+     * @param array<string, mixed>|null $generalForumTopicHidden
      *
      * @return GeneralForumTopicHiddenDTO|null
      */
     public function createDTOFromGeneralForumTopicHidden(?array $generalForumTopicHidden): ?GeneralForumTopicHiddenDTO;
 
     /**
-     * @param array|null $generalForumTopicUnhidden
+     * @param array<string, mixed>|null $generalForumTopicUnhidden
      *
      * @return GeneralForumTopicUnhiddenDTO|null
      */
-    public function createDTOFromGeneralForumTopicUnhidden(?array $generalForumTopicUnhidden
+    public function createDTOFromGeneralForumTopicUnhidden(?array $generalForumTopicUnhidden,
     ): ?GeneralForumTopicUnhiddenDTO;
 
     /**
-     * @param array|null $videoChatScheduled
+     * @param array<string, mixed>|null $videoChatScheduled
      *
      * @return VideoChatScheduledDTO|null
      */
     public function createDTOFromVideoChatScheduled(?array $videoChatScheduled): ?VideoChatScheduledDTO;
 
     /**
-     * @param array|null $videoChatStarted
+     * @param array<string, mixed>|null $videoChatStarted
      *
      * @return VideoChatStartedDTO|null
      */
     public function createDTOFromVideoChatStarted(?array $videoChatStarted): ?VideoChatStartedDTO;
 
     /**
-     * @param array|null $videoChatEnded
+     * @param array<string, mixed>|null $videoChatEnded
      *
      * @return VideoChatEndedDTO|null
      */
     public function createDTOFromVideoChatEnded(?array $videoChatEnded): ?VideoChatEndedDTO;
 
     /**
-     * @param array|null $videoChatParticipantsInvited
+     * @param array<string, mixed>|null $videoChatParticipantsInvited
      *
      * @return VideoChatParticipantsInvitedDTO|null
      */
-    public function createDTOFromVideoChatParticipantsInvited(?array $videoChatParticipantsInvited
+    public function createDTOFromVideoChatParticipantsInvited(?array $videoChatParticipantsInvited,
     ): ?VideoChatParticipantsInvitedDTO;
 
     /**
-     * @param array|null $webAppData
+     * @param array<string, mixed>|null $webAppData
      *
      * @return WebAppDataDTO|null
      */
     public function createDTOFromWebAppData(?array $webAppData): ?WebAppDataDTO;
 
     /**
-     * @param array|null $inlineKeyboardMarkup
+     * @param array<string, mixed>|null $inlineKeyboardMarkup
      *
      * @return InlineKeyboardMarkupDTO|null
      */
     public function createDTOFromInlineKeyboardMarkup(?array $inlineKeyboardMarkup): ?InlineKeyboardMarkupDTO;
 
     /**
-     * @param array|null $inlineKeyboardButtons
+     * @param array<string, mixed>|null $inlineKeyboardButtons
      *
-     * @return InlineKeyboardButtonDTO[][]|null
+     * @return array<int, InlineKeyboardButtonDTO|null>|null
      */
     public function createDTOFromInlineKeyboardButtons(?array $inlineKeyboardButtons): ?array;
 
     /**
-     * @param array|null $inlineKeyboardButton
+     * @param array<string, mixed>|null $inlineKeyboardButton
      *
      * @return InlineKeyboardButtonDTO|null
      */
     public function createDTOFromInlineKeyboardButton(?array $inlineKeyboardButton): ?InlineKeyboardButtonDTO;
 
     /**
-     * @param array $chatPhoto
+     * @param array<string, mixed> $chatPhoto
      *
      * @return ChatPhotoDTO|null
      */
     public function createDTOFromChatPhoto(array $chatPhoto): ?ChatPhotoDTO;
 
     /**
-     * @param array $chatPermissions
+     * @param array<string, mixed> $chatPermissions
      *
      * @return ChatPermissionsDTO|null
      */
     public function createDTOFromChatPermissions(array $chatPermissions): ?ChatPermissionsDTO;
 
     /**
-     * @param array $chatLocation
+     * @param array<string, mixed> $chatLocation
      *
      * @return ChatLocationDTO|null
      */
     public function createDTOFromChatLocation(array $chatLocation): ?ChatLocationDTO;
 
     /**
-     * @param array|null $file
+     * @param array<string, mixed>|null $file
      *
      * @return FileDTO|null
      */
     public function createDTOFromFile(?array $file): ?FileDTO;
 
     /**
-     * @param array|null $maskPosition
+     * @param array<string, mixed>|null $maskPosition
      *
      * @return MaskPositionDTO|null
      */
     public function createDTOFromMaskPosition(?array $maskPosition): ?MaskPositionDTO;
 
     /**
-     * @param array|null $pollOptions
+     * @param array<string, mixed>|null $pollOptions
      *
-     * @return array|null
+     * @return array<int, PollOptionDTO|null>|null
      */
     public function createDTOFromPollOptions(?array $pollOptions): ?array;
 
     /**
-     * @param array|null $pollOption
+     * @param array<string, mixed>|null $pollOption
      *
      * @return PollOptionDTO|null
      */
     public function createDTOFromPollOption(?array $pollOption): ?PollOptionDTO;
 
     /**
-     * @param array|null $orderInfo
+     * @param array<string, mixed>|null $orderInfo
      *
      * @return OrderInfoDTO|null
      */
     public function createDTOFromOrderInfo(?array $orderInfo): ?OrderInfoDTO;
 
     /**
-     * @param array|null $encryptedPassportElements
+     * @param array<string, mixed>|null $encryptedPassportElements
      *
-     * @return array|null
+     * @return array<int, EncryptedPassportElementDTO|null>|null
      */
     public function createDTOFromEncryptedPassportElements(?array $encryptedPassportElements): ?array;
 
     /**
-     * @param array|null $encryptedPassportElement
+     * @param array<string, mixed>|null $encryptedPassportElement
      *
      * @return EncryptedPassportElementDTO|null
      */
     public function createDTOFromEncryptedPassportElement(
-        ?array $encryptedPassportElement
+        ?array $encryptedPassportElement,
     ): ?EncryptedPassportElementDTO;
 
     /**
-     * @param array|null $encryptedCredentials
+     * @param array<string, mixed>|null $encryptedCredentials
      *
      * @return EncryptedCredentialsDTO|null
      */
     public function createDTOFromEncryptedCredentials(?array $encryptedCredentials): ?EncryptedCredentialsDTO;
 
     /**
-     * @param array|null $webAppInfo
+     * @param array<string, mixed>|null $webAppInfo
      *
      * @return WebAppInfoDTO|null
      */
     public function createDTOFromWebAppInfo(?array $webAppInfo): ?WebAppInfoDTO;
 
     /**
-     * @param array|null $loginUrl
+     * @param array<string, mixed>|null $loginUrl
      *
      * @return LoginUrlDTO|null
      */
     public function createDTOFromLoginUrl(?array $loginUrl): ?LoginUrlDTO;
 
     /**
-     * @param array|null $callbackGame
+     * @param array<string, mixed>|null $callbackGame
      *
      * @return CallbackGameDTO|null
      */
     public function createDTOFromCallbackGame(?array $callbackGame): ?CallbackGameDTO;
 
     /**
-     * @param array|null $shippingAddress
+     * @param array<string, mixed>|null $shippingAddress
      *
      * @return ShippingAddressDTO|null
      */
     public function createDTOFromShippingAddress(?array $shippingAddress): ?ShippingAddressDTO;
 
     /**
-     * @param array|null $passportFiles
+     * @param array<string, mixed>|null $passportFiles
      *
-     * @return PassportFileDTO[]|null
+     * @return array<int, PassportFileDTO|null>|null
      */
     public function createDTOFromPassportFiles(?array $passportFiles): ?array;
 
     /**
-     * @param array|null $passportFile
+     * @param array<string, mixed>|null $passportFile
      *
      * @return PassportFileDTO|null
      */

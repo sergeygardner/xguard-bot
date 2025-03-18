@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Shared\Infrastructure\Service;
 
 use Throwable;
@@ -17,6 +19,8 @@ use XGuard\Bot\Facebook\UI\Index as FacebookIndex;
 use XGuard\Bot\Facebook\UI\Post;
 use XGuard\Bot\Shared\UI\ChannelToBot as SharedChannelToBot;
 use XGuard\Bot\Shared\UI\Index as SharedIndex;
+use XGuard\Bot\Shared\UI\Message as SharedMessage;
+use XGuard\Bot\Shared\UI\MessageAction as SharedMessageAction;
 use XGuard\Bot\Telegram\UI\Bot as TelegramBot;
 use XGuard\Bot\Telegram\UI\Channel as TelegramChannel;
 use XGuard\Bot\Telegram\UI\ChannelToBot as TelegramChannelToBot;
@@ -30,12 +34,12 @@ final class BotContextChangerService implements BotContextChangerServiceInterfac
 {
 
     /**
-     * @var array[]
+     * @var array<string, array<string, class-string>>
      */
     private readonly array $contexts;
 
     /**
-     * @param array $arguments
+     * @param array<int, mixed> $arguments
      */
     public function __construct(public readonly array $arguments)
     {
@@ -49,6 +53,8 @@ final class BotContextChangerService implements BotContextChangerServiceInterfac
             ],
             'Shared'   => [
                 'Channel_to_bot' => SharedChannelToBot::class,
+                'Message'        => SharedMessage::class,
+                'Message_action' => SharedMessageAction::class,
                 'Index'          => SharedIndex::class,
             ],
             'Telegram' => [
@@ -88,18 +94,18 @@ final class BotContextChangerService implements BotContextChangerServiceInterfac
     }
 
     /**
-     * @return array
+     * @return array<int, string>
      */
     private function ensureRoute(): array
     {
         return array_replace(
             ['Shared', 'Index', 'List'],
-            explode(':', $this->arguments[1] ?? 'shared:index:list', 3)
+            explode(':', $this->arguments[1] ?? 'shared:index:list', 3),
         );
     }
 
     /**
-     * @return array
+     * @return array<string, mixed>
      */
     private function prepareARGV(): array
     {
@@ -114,7 +120,7 @@ final class BotContextChangerService implements BotContextChangerServiceInterfac
 
                 return $carry;
             },
-            []
+            [],
         );
     }
 }

@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Domain\Exception;
 
 use Exception;
@@ -32,10 +34,10 @@ class ModifyReadOnlyPropertyInDTOException extends Exception
                 'Try to modify the property "%s" with the value "%s" in the class "%s"',
                 $name,
                 print_r((array)$value, true),
-                $class
+                $class,
             ),
             $code,
-            $previous
+            $previous,
         );
     }
 }

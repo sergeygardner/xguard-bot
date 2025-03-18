@@ -3,15 +3,14 @@
 namespace Test\XGuard\Bot\Telegram\Infrastructure\Doctrine\DBAL\Types;
 
 use Doctrine\DBAL\Exception;
-use PHPUnit\Framework\TestCase;
-use Test\XGuard\Bot\InMemoryEntityManager;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Shared\Domain\ValueObject\ChannelNameValueObject;
 use XGuard\Bot\Shared\Infrastructure\Doctrine\DBAL\Types\ChannelNameType;
 
 /**
  *
  */
-final class ChannelNameTypeTest extends TestCase
+final class ChannelNameTypeTest extends AbstractTestCase
 {
 
     /**
@@ -20,10 +19,9 @@ final class ChannelNameTypeTest extends TestCase
      */
     public function testConstruct(): void
     {
-        $databasePlatform = (new InMemoryEntityManager())->getConnection()->getDatabasePlatform();
+        $databasePlatform = $this->mockedEntityManager->getConnection()->getDatabasePlatform();
         $channelNameType  = new ChannelNameType();
         self::assertIsObject($channelNameType);
-        self::assertNotEmpty($channelNameType->getName());
         self::assertNotEmpty($channelNameType->getBindingType());
         self::assertNotEmpty(
             $channelNameType->convertToDatabaseValue(new ChannelNameValueObject('channelName'), $databasePlatform)
@@ -45,7 +43,5 @@ final class ChannelNameTypeTest extends TestCase
                 $databasePlatform
             )
         );
-        self::assertFalse($channelNameType->canRequireSQLConversion());
-        self::assertFalse($channelNameType->requiresSQLCommentHint($databasePlatform));
     }
 }

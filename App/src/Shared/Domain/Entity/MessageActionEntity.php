@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Shared\Domain\Entity;
 
 use DateTimeInterface;
@@ -28,7 +30,7 @@ class MessageActionEntity implements JsonSerializable
         private readonly UuidValueObject $message_id,
         private readonly UuidValueObject $channel_to_bot_id,
         private DateTimeInterface $action_date,
-        private ActionValueObject $action
+        private ActionValueObject $action,
     ) {
 
     }
@@ -94,7 +96,7 @@ class MessageActionEntity implements JsonSerializable
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed>
      */
     public function jsonSerialize(): array
     {
@@ -102,7 +104,7 @@ class MessageActionEntity implements JsonSerializable
             'id'                => $this->id,
             'message_id'        => $this->message_id,
             'channel_to_bot_id' => $this->channel_to_bot_id,
-            'action_date'       => $this->action_date,
+            'action_date' => $this->action_date->format(DATE_ATOM),
             'action'            => $this->action,
         ];
     }

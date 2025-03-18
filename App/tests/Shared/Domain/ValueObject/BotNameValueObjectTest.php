@@ -3,7 +3,7 @@
 namespace Test\XGuard\Bot\Shared\Domain\ValueObject;
 
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use TypeError;
 use XGuard\Bot\Shared\Domain\Exception\InvalidObjectValueException;
 use XGuard\Bot\Shared\Domain\ValueObject\BotNameValueObject;
@@ -11,13 +11,13 @@ use XGuard\Bot\Shared\Domain\ValueObject\BotNameValueObject;
 /**
  *
  */
-final class BotNameValueObjectTest extends TestCase
+final class BotNameValueObjectTest extends AbstractTestCase
 {
 
     /**
      * @return array[]
      */
-    public function dataProvider(): array
+    public static function dataProvider(): array
     {
         return [
             [

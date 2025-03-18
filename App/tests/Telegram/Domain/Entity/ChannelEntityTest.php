@@ -3,7 +3,7 @@
 namespace Test\XGuard\Bot\Telegram\Domain\Entity;
 
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Shared\Domain\ValueObject\ChannelNameValueObject;
 use XGuard\Bot\Shared\Domain\ValueObject\UuidValueObject;
 use XGuard\Bot\Telegram\Domain\Entity\ChannelEntity;
@@ -12,7 +12,7 @@ use XGuard\Bot\Telegram\Domain\ValueObject\ChatIdValueObject;
 /**
  *
  */
-final class ChannelEntityTest extends TestCase
+final class ChannelEntityTest extends AbstractTestCase
 {
 
     /**
@@ -25,6 +25,8 @@ final class ChannelEntityTest extends TestCase
      */
     public function setUp(): void
     {
+        parent::setUp();
+
         $this->channelEntity = new ChannelEntity(
             UuidValueObject::generate(),
             new ChatIdValueObject('chat_id'),

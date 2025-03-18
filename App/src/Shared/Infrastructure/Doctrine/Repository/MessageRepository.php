@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Shared\Infrastructure\Doctrine\Repository;
 
 use Doctrine\ORM\EntityManagerInterface;
@@ -16,7 +18,7 @@ use XGuard\Bot\Shared\Domain\Entity\MessageEntity;
 use XGuard\Bot\Shared\Infrastructure\Repository\MessageRepositoryInterface;
 
 /**
- *
+ * @extends EntityRepository<MessageEntity>
  */
 class MessageRepository extends EntityRepository implements MessageRepositoryInterface
 {
@@ -38,11 +40,9 @@ class MessageRepository extends EntityRepository implements MessageRepositoryInt
     }
 
     /**
-     * @param array $messageActions
-     *
-     * @return MessageEntity[]
+     * @inheritDoc
      */
-    public function findAllByActions(array $messageActions): array
+    public function findAllByActions(MessageActionEntity ...$messageActions): array
     {
         return array_reduce(
             $this->findBy([
@@ -54,7 +54,7 @@ class MessageRepository extends EntityRepository implements MessageRepositoryInt
                         $carry[] = $messageActionEntity->getMessageId();
 
                         return $carry;
-                    }
+                    },
                 ),
             ]),
             static function (array $carry, MessageEntity $messageEntity) {
@@ -62,7 +62,15 @@ class MessageRepository extends EntityRepository implements MessageRepositoryInt
 
                 return $carry;
             },
-            []
+            [],
         );
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function save(MessageEntity $messageEntity): void
+    {
+        $this->getEntityManager()->persist($messageEntity);
     }
 }

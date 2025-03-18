@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Telegram\Infrastructure\Doctrine\DBAL\Types;
 
 use Doctrine\DBAL\Platforms\AbstractPlatform;
@@ -34,11 +36,8 @@ final class TokenType extends StringType
         try {
             return new TokenValueObject($value);
         } catch (Throwable $exception) {
-            throw ConversionException::conversionFailedInvalidType(
-                $value,
-                __CLASS__,
-                [TokenValueObject::class],
-                $exception
+            throw new ConversionException(
+                previous: $exception,
             );
         }
     }
@@ -50,7 +49,13 @@ final class TokenType extends StringType
     public function convertToDatabaseValue($value, AbstractPlatform $platform): string
     {
         if (!($value instanceof TokenValueObject)) {
-            throw ConversionException::conversionFailedInvalidType($value, __CLASS__, [TokenValueObject::class]);
+            throw new ConversionException(
+                message: sprintf(
+                    'Value (%s) is not an instance of (%s)',
+                    var_export($value, true),
+                    TokenValueObject::class,
+                ),
+            );
         }
 
         return (string)$value;

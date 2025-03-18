@@ -2,12 +2,16 @@
 
 namespace Test\XGuard\Bot\Telegram\Infrastructure\Doctrine\Aggregate;
 
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 
 /**
  *
  */
-final class BotAggregateTest extends TestCase
+final class BotAggregateTest extends AbstractTestCase
 {
 
+    public function test_construct(): void
+    {
+        $this->markTestSkipped();
+    }
 }

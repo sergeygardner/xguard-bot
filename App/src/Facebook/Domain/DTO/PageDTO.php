@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Domain\DTO;
 
 use DateTimeInterface;
@@ -60,7 +62,7 @@ class PageDTO implements JsonSerializable
      * @param string[]|null                                  $delivery_and_pickup_option_info            A Vector of url strings for delivery_and_pickup_option_info of the Page.
      * @param string                                         $description                                [Core] The description of the Page. Can be read with Page Public Content Access or Page Public Metadata Access. Note that this value is mapped to the Additional Information setting in the Edit Page Info user interface.
      * @param string|null                                    $description_html                           The description of the Page in raw HTML. Can be read with Page Public Content Access or Page Public Metadata Access.
-     * @param array|null                                     $differently_open_offerings                 To be used when temporary_status is set to differently_open to indicate how the business is operating differently than usual, such as a restaurant offering takeout. Enum keys can be one or more of the following: ONLINE_SERVICES, DELIVERY, PICKUP, OTHER with the value set to true or false. For example, a business offering food pick up but pausing delivery would be differently_open_offerings:{"DELIVERY":"false", "PICKUP":"true"} TODO change the type to "map"
+     * @param array<string, mixed>|null $differently_open_offerings To be used when temporary_status is set to differently_open to indicate how the business is operating differently than usual, such as a restaurant offering takeout. Enum keys can be one or more of the following: ONLINE_SERVICES, DELIVERY, PICKUP, OTHER with the value set to true or false. For example, a business offering food pick up but pausing delivery would be differently_open_offerings:{"DELIVERY":"false", "PICKUP":"true"} TODO change the type to "map"
      * @param string|null                                    $directed_by                                The director of the film. Applicable to Films. Can be read with Page Public Content Access or Page Public Metadata Access.
      * @param string|null                                    $display_subtext                            Subtext about the Page being viewed. Can be read with Page Public Content Access or Page Public Metadata Access.
      * @param string|null                                    $displayed_message_response_time            Page estimated message response time displayed to user. Can be read with Page Public Content Access or Page Public Metadata Access.
@@ -314,12 +316,12 @@ class PageDTO implements JsonSerializable
         public readonly ?string $website,
         public readonly ?int $were_here_count,
         public readonly ?string $whatsapp_number,
-        public readonly ?string $written_by
+        public readonly ?string $written_by,
     ) {
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed> 
      */
     public function jsonSerialize(): array
     {

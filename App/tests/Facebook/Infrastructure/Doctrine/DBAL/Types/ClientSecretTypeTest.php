@@ -3,15 +3,14 @@
 namespace Test\XGuard\Bot\Facebook\Infrastructure\Doctrine\DBAL\Types;
 
 use Doctrine\DBAL\Exception;
-use PHPUnit\Framework\TestCase;
-use Test\XGuard\Bot\InMemoryEntityManager;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Facebook\Domain\ValueObject\ClientSecretValueObject;
 use XGuard\Bot\Facebook\Infrastructure\Doctrine\DBAL\Types\ClientSecretType;
 
 /**
  *
  */
-final class ClientSecretTypeTest extends TestCase
+final class ClientSecretTypeTest extends AbstractTestCase
 {
 
     /**
@@ -21,10 +20,9 @@ final class ClientSecretTypeTest extends TestCase
     public function testConstruct(): void
     {
 
-        $databasePlatform = (new InMemoryEntityManager())->getConnection()->getDatabasePlatform();
+        $databasePlatform = $this->mockedEntityManager->getConnection()->getDatabasePlatform();
         $clientSecretType = new ClientSecretType();
         self::assertIsObject($clientSecretType);
-        self::assertNotEmpty($clientSecretType->getName());
         self::assertNotEmpty($clientSecretType->getBindingType());
         self::assertNotEmpty(
             $clientSecretType->convertToDatabaseValue(new ClientSecretValueObject('clientSecret'), $databasePlatform)
@@ -48,7 +46,5 @@ final class ClientSecretTypeTest extends TestCase
                 $databasePlatform
             )
         );
-        self::assertFalse($clientSecretType->canRequireSQLConversion());
-        self::assertFalse($clientSecretType->requiresSQLCommentHint($databasePlatform));
     }
 }

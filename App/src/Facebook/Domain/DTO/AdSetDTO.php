@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Domain\DTO;
 
 use DateTimeInterface;
@@ -142,16 +144,15 @@ class AdSetDTO implements JsonSerializable
         public readonly ?array $time_based_ad_rotation_id_blocks,
         public readonly ?array $time_based_ad_rotation_intervals,
         public readonly ?DateTimeInterface $updated_time,
-        public readonly ?bool $use_new_app_click
+        public readonly ?bool $use_new_app_click,
     ) {
 
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed>
      */
-    public
-    function jsonSerialize(): array
+    public function jsonSerialize(): array
     {
         return [
             'id'                               => $this->id,

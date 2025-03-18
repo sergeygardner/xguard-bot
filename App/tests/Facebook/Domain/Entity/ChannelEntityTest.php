@@ -3,7 +3,7 @@
 namespace Test\XGuard\Bot\Facebook\Domain\Entity;
 
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Facebook\Domain\Entity\ChannelEntity;
 use XGuard\Bot\Facebook\Domain\ValueObject\ChannelIdValueObject;
 use XGuard\Bot\Facebook\Domain\ValueObject\TypeValueObject;
@@ -14,7 +14,7 @@ use XGuard\Bot\Shared\Domain\ValueObject\UuidValueObject;
 /**
  *
  */
-final class ChannelEntityTest extends TestCase
+final class ChannelEntityTest extends AbstractTestCase
 {
 
     /**
@@ -27,6 +27,8 @@ final class ChannelEntityTest extends TestCase
      */
     public function setUp(): void
     {
+        parent::setUp();
+
         $this->channelEntity = new ChannelEntity(
             UuidValueObject::generate(),
             new ChannelIdValueObject('channel_id'),

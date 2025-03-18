@@ -2,14 +2,14 @@
 
 namespace Test\XGuard\Bot\Shared\Infrastructure\Service;
 
-use PHPUnit\Framework\TestCase;
 use RuntimeException;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Shared\Infrastructure\Service\BotContextChangerService;
 
 /**
  *
  */
-final class BotContextChangerServiceTest extends TestCase
+final class BotContextChangerServiceTest extends AbstractTestCase
 {
 
     /**

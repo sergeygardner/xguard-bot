@@ -3,19 +3,19 @@
 namespace Test\XGuard\Bot\Facebook\Domain\DTO;
 
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Facebook\Application\Service\DTOFactoryService;
 
 /**
  *
  */
-final class PlaceDTOTest extends TestCase
+final class PlaceDTOTest extends AbstractTestCase
 {
 
     /**
      * @return array[]
      */
-    public function dataProvider(): array
+    public static function dataProvider(): array
     {
         return [
             [

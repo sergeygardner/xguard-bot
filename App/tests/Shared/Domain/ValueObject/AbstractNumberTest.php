@@ -4,13 +4,13 @@
 namespace Test\XGuard\Bot\Shared\Domain\ValueObject;
 
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Shared\Domain\ValueObject\AbstractNumber;
 
 /**
  *
  */
-class AbstractNumberTest extends TestCase
+class AbstractNumberTest extends AbstractTestCase
 {
 
     /**
@@ -106,37 +106,5 @@ class AbstractNumberTest extends TestCase
     public function testGetValue(): void
     {
         self::assertEquals($this->value, $this->numberObject->getValue());
-    }
-
-    /**
-     *
-     */
-    public function testAdd(): void
-    {
-        self::assertEquals($this->value + $this->value, (int)(string)$this->numberObject->add($this->numberObject2));
-    }
-
-    /**
-     *
-     */
-    public function testSubtract(): void
-    {
-        self::assertEquals($this->value - $this->value, (int)(string)$this->numberObject->subtract($this->numberObject2));
-    }
-
-    /**
-     *
-     */
-    public function testDivided(): void
-    {
-        self::assertEquals($this->value / $this->value, (int)(string)$this->numberObject->divided($this->numberObject2));
-    }
-
-    /**
-     *
-     */
-    public function testMultiply(): void
-    {
-        self::assertEquals($this->value * $this->value, (int)(string)$this->numberObject->multiply($this->numberObject2));
     }
 }

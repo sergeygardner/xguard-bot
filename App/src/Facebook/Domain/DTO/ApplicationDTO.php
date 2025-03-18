@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Domain\DTO;
 
 use DateTimeInterface;
@@ -44,7 +46,7 @@ class ApplicationDTO implements JsonSerializable
      * @param int|null                           $canvas_fluid_width                     Indicates whether the app uses fluid or fixed width values for Canvas
      * @param string|null                        $canvas_url                             The non-secure URL from which Canvas app content is loaded
      * @param string                             $category                               [Default] The category of the app
-     * @param array|null                         $client_config                          Config data for the client TODO change the type to "map"
+     * @param array<string, mixed>|null $client_config Config data for the client TODO change the type to "map"
      * @param string|null                        $company                                The company the app belongs to
      * @param bool|null                          $configured_ios_sso                     True if the app has configured Single Sign On on iOS
      * @param string|null                        $contact_email                          Email address listed for people using the app to contact developers
@@ -174,12 +176,12 @@ class ApplicationDTO implements JsonSerializable
         public readonly ?string $user_support_email,
         public readonly ?string $user_support_url,
         public readonly ?string $website_url,
-        public readonly ?string $weekly_active_users
+        public readonly ?string $weekly_active_users,
     ) {
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed>
      */
     public function jsonSerialize(): array
     {

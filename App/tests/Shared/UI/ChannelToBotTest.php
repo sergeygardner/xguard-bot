@@ -2,12 +2,16 @@
 
 namespace Test\XGuard\Bot\Shared\UI;
 
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 
 /**
  *
  */
-final class ChannelToBotTest extends TestCase
+final class ChannelToBotTest extends AbstractTestCase
 {
 
+    public function test_construct(): void
+    {
+        $this->markTestSkipped();
+    }
 }

@@ -8,7 +8,7 @@ use Error;
 use Exception;
 use JsonException;
 use PHPUnit\Framework\ExpectationFailedException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use TypeError;
 use XGuard\Bot\Facebook\Application\Service\DTOFactoryService;
 use XGuard\Bot\Facebook\Domain\Enum\InstagramEligibilityEnum;
@@ -16,14 +16,14 @@ use XGuard\Bot\Facebook\Domain\Enum\InstagramEligibilityEnum;
 /**
  *
  */
-final class PostDTOTest extends TestCase
+final class PostDTOTest extends AbstractTestCase
 {
 
     /**
      * @return array[]
      * @throws Exception
      */
-    public function dataProvider(): array
+    public static function dataProvider(): array
     {
         return [
             [

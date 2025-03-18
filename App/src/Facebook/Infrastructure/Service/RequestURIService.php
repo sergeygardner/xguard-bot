@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Infrastructure\Service;
 
 use Psr\Http\Message\UriInterface;
@@ -55,8 +57,8 @@ final class RequestURIService implements RequestURIServiceInterface
                         $this->token->getValue(),
                     ),
                 ],
-                $this->baseURI->getValue()
-            )
+                $this->baseURI->getValue(),
+            ),
         );
     }
 
@@ -75,8 +77,8 @@ final class RequestURIService implements RequestURIServiceInterface
                         $this->token->getValue(),
                     ),
                 ],
-                $this->baseURI->getValue()
-            )
+                $this->baseURI->getValue(),
+            ),
         );
     }
 
@@ -92,11 +94,11 @@ final class RequestURIService implements RequestURIServiceInterface
                     sprintf(
                         'oauth/access_token?grant_type=client_credentials&scope=user_posts&client_id=%s&client_secret=%s',
                         $clientId,
-                        $clientSecret
+                        $clientSecret,
                     ),
                 ],
-                $this->baseURI->getValue()
-            )
+                $this->baseURI->getValue(),
+            ),
         );
     }
 }

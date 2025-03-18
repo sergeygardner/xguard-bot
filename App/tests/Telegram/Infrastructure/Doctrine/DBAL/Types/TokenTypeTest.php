@@ -3,15 +3,14 @@
 namespace Test\XGuard\Bot\Telegram\Infrastructure\Doctrine\DBAL\Types;
 
 use Doctrine\DBAL\Exception;
-use PHPUnit\Framework\TestCase;
-use Test\XGuard\Bot\InMemoryEntityManager;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Shared\Domain\ValueObject\TokenValueObject;
 use XGuard\Bot\Telegram\Infrastructure\Doctrine\DBAL\Types\TokenType;
 
 /**
  *
  */
-final class TokenTypeTest extends TestCase
+final class TokenTypeTest extends AbstractTestCase
 {
 
     /**
@@ -20,12 +19,9 @@ final class TokenTypeTest extends TestCase
      */
     public function testConstruct(): void
     {
-
-
-        $databasePlatform = (new InMemoryEntityManager())->getConnection()->getDatabasePlatform();
+        $databasePlatform = $this->mockedEntityManager->getConnection()->getDatabasePlatform();
         $tokenType        = new TokenType();
         self::assertIsObject($tokenType);
-        self::assertNotEmpty($tokenType->getName());
         self::assertNotEmpty($tokenType->getBindingType());
         self::assertNotEmpty(
             $tokenType->convertToDatabaseValue(new TokenValueObject('token'), $databasePlatform)
@@ -45,7 +41,5 @@ final class TokenTypeTest extends TestCase
                 $databasePlatform
             )
         );
-        self::assertFalse($tokenType->canRequireSQLConversion());
-        self::assertFalse($tokenType->requiresSQLCommentHint($databasePlatform));
     }
 }

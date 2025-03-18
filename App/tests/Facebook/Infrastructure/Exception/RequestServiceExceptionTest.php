@@ -2,13 +2,13 @@
 
 namespace Test\XGuard\Bot\Facebook\Infrastructure\Exception;
 
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Facebook\Infrastructure\Exception\RequestServiceException;
 
 /**
  *
  */
-final class RequestServiceExceptionTest extends TestCase
+final class RequestServiceExceptionTest extends AbstractTestCase
 {
 
     /**

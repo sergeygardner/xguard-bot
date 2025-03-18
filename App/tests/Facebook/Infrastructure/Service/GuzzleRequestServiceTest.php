@@ -6,7 +6,7 @@ use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\Psr7\Response;
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Facebook\Application\Service\DTOFactoryService;
 use XGuard\Bot\Facebook\Domain\Entity\ChannelEntity;
 use XGuard\Bot\Facebook\Domain\ValueObject\ChannelIdValueObject;
@@ -22,13 +22,13 @@ use XGuard\Bot\Shared\Domain\ValueObject\UuidValueObject;
 /**
  *
  */
-final class GuzzleRequestServiceTest extends TestCase
+final class GuzzleRequestServiceTest extends AbstractTestCase
 {
 
     /**
      * @return array
      */
-    public function dataProvider(): array
+    public static function dataProvider(): array
     {
         return [
             [
@@ -68,7 +68,7 @@ final class GuzzleRequestServiceTest extends TestCase
                 ]
             ),
             new RequestURIService(new BaseURIValueObject('https://test.me')),
-            new DTOFactoryService,
+            new DTOFactoryService(),
             new GuzzleAuthenticationService(
                 new Client(
                     [
@@ -80,7 +80,7 @@ final class GuzzleRequestServiceTest extends TestCase
                     ]
                 ),
                 new RequestURIService(new BaseURIValueObject('https://test.me/<what>')),
-                new DTOFactoryService
+                new DTOFactoryService()
             )
         );
         $guzzleRequestService->requestURIService->setToken(

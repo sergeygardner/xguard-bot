@@ -3,7 +3,7 @@
 namespace Test\XGuard\Bot\Facebook\Domain\Entity;
 
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Facebook\Domain\Entity\BotEntity;
 use XGuard\Bot\Facebook\Domain\ValueObject\ClientIdValueObject;
 use XGuard\Bot\Facebook\Domain\ValueObject\ClientSecretValueObject;
@@ -13,7 +13,7 @@ use XGuard\Bot\Shared\Domain\ValueObject\UuidValueObject;
 /**
  *
  */
-final class BotEntityTest extends TestCase
+final class BotEntityTest extends AbstractTestCase
 {
 
     /**
@@ -26,6 +26,8 @@ final class BotEntityTest extends TestCase
      */
     public function setUp(): void
     {
+        parent::setUp();
+
         $this->botEntity = new BotEntity(
             UuidValueObject::generate(),
             new ClientIdValueObject('client_id'),

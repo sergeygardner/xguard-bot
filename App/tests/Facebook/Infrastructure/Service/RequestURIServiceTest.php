@@ -2,7 +2,7 @@
 
 namespace Test\XGuard\Bot\Facebook\Infrastructure\Service;
 
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Facebook\Domain\Entity\ChannelEntity;
 use XGuard\Bot\Facebook\Domain\ValueObject\ChannelIdValueObject;
 use XGuard\Bot\Facebook\Domain\ValueObject\TypeValueObject;
@@ -16,7 +16,7 @@ use XGuard\Bot\Shared\Domain\ValueObject\UuidValueObject;
 /**
  *
  */
-final class RequestURIServiceTest extends TestCase
+final class RequestURIServiceTest extends AbstractTestCase
 {
 
     /**

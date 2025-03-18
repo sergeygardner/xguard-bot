@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Telegram\Infrastructure\Doctrine\Repository;
 
 use Doctrine\ORM\EntityManagerInterface;
@@ -15,7 +17,7 @@ use XGuard\Bot\Telegram\Domain\Entity\ChannelEntity;
 use XGuard\Bot\Telegram\Infrastructure\Repository\ChannelRepositoryInterface;
 
 /**
- *
+ * @extends EntityRepository<ChannelEntity>
  */
 class ChannelRepository extends EntityRepository implements ChannelRepositoryInterface
 {

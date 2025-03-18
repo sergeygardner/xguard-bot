@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Telegram\Application\Service;
 
 use XGuard\Bot\Telegram\Domain\DTO\AnimationDTO;
@@ -169,7 +171,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             $user['added_to_attachment_menu'] ?? null,
             $user['can_join_groups'] ?? null,
             $user['can_read_all_group_messages'] ?? null,
-            $user['supports_inline_queries'] ?? null
+            $user['supports_inline_queries'] ?? null,
 
         );
     }
@@ -228,7 +230,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             $chatPhoto['small_file_id'],
             $chatPhoto['small_file_unique_id'],
             $chatPhoto['big_file_id'],
-            $chatPhoto['big_file_unique_id']
+            $chatPhoto['big_file_unique_id'],
         );
     }
 
@@ -250,7 +252,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             $chatPermissions['can_change_info'] ?? null,
             $chatPermissions['can_invite_users'] ?? null,
             $chatPermissions['can_pin_messages'] ?? null,
-            $chatPermissions['can_manage_topics'] ?? null
+            $chatPermissions['can_manage_topics'] ?? null,
         );
     }
 
@@ -265,7 +267,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
 
         return new ChatLocationDTO(
             $this->createDTOFromLocation($chatLocation['location']),
-            $chatLocation['address']
+            $chatLocation['address'],
         );
     }
 
@@ -284,7 +286,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             $location['horizontal_accuracy'] ?? null,
             $location['live_period'] ?? null,
             $location['heading'] ?? null,
-            $location['proximity_alert_radius'] ?? null
+            $location['proximity_alert_radius'] ?? null,
         );
     }
 
@@ -297,30 +299,16 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             return null;
         }
 
+        /**
+         * @param array<string, mixed>|null $item
+         *
+         * @return MessageEntityDTO|null
+         */
+        $callback = fn(?array $item): ?MessageEntityDTO => $this->createDTOFromMessageEntity($item);
+
         return $this->createDTOFromComplexData(
-            $messageEntities,
-            fn($item): ?MessageEntityDTO => $this->createDTOFromMessageEntity($item)
-        );
-    }
-
-    /**
-     * @param array $data
-     * @param callable $callback
-     *
-     * @return array
-     */
-    private function createDTOFromComplexData(array $data, callable $callback): array
-    {
-        return array_reduce(
-            $data,
-            static function (array $carry, ?array $item) use ($callback): array {
-                if (null !== (($result = $callback($item)))) {
-                    $carry[] = $result;
-                }
-
-                return $carry;
-            },
-            []
+            data: $messageEntities,
+            callback: $callback,
         );
     }
 
@@ -340,7 +328,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             $messageEntity['url'] ?? null,
             $this->createDTOFromUser($messageEntity['user'] ?? null),
             $messageEntity['language'] ?? null,
-            $messageEntity['custom_emoji_id'] ?? null
+            $messageEntity['custom_emoji_id'] ?? null,
         );
     }
 
@@ -434,9 +422,16 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             return null;
         }
 
+        /**
+         * @param array<string, mixed>|null $item
+         *
+         * @return PhotoSizeDTO|null
+         */
+        $callback = fn(?array $item): ?PhotoSizeDTO => $this->createDTOFromPhotoSize($item);
+
         return $this->createDTOFromComplexData(
-            $photoSizes,
-            fn($item): ?PhotoSizeDTO => $this->createDTOFromPhotoSize($item)
+            data: $photoSizes,
+            callback: $callback,
         );
     }
 
@@ -463,7 +458,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             $this->createDTOFromFile($sticker['premium_animation'] ?? null),
             $this->createDTOFromMaskPosition($sticker['mask_position'] ?? null),
             $sticker['custom_emoji_id'] ?? null,
-            $sticker['file_size'] ?? null
+            $sticker['file_size'] ?? null,
         );
     }
 
@@ -480,7 +475,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             $file['file_id'],
             $file['file_unique_id'],
             $file['file_size'] ?? null,
-            $file['file_path'] ?? null
+            $file['file_path'] ?? null,
         );
     }
 
@@ -497,7 +492,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             $maskPosition['point'],
             $maskPosition['x_shift'],
             $maskPosition['y_shift'],
-            $maskPosition['scale']
+            $maskPosition['scale'],
         );
     }
 
@@ -519,7 +514,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             $this->createDTOFromPhotoSize($video['thumb'] ?? null),
             $video['file_name'] ?? null,
             $video['mime_type'] ?? null,
-            $video['file_size'] ?? null
+            $video['file_size'] ?? null,
         );
     }
 
@@ -538,7 +533,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             $videoNote['length'],
             $videoNote['duration'],
             $this->createDTOFromPhotoSize($videoNote['thumb'] ?? null),
-            $videoNote['file_size'] ?? null
+            $videoNote['file_size'] ?? null,
         );
     }
 
@@ -556,7 +551,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             $voice['file_unique_id'],
             $voice['duration'],
             $voice['mime_type'] ?? null,
-            $voice['file_size'] ?? null
+            $voice['file_size'] ?? null,
         );
     }
 
@@ -574,7 +569,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             $contact['first_name'],
             $contact['last_name'] ?? null,
             $contact['user_id'] ?? null,
-            $contact['vcard'] ?? null
+            $contact['vcard'] ?? null,
         );
     }
 
@@ -589,7 +584,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
 
         return new DiceDTO(
             $dice['emoji'],
-            $dice['value']
+            $dice['value'],
         );
     }
 
@@ -608,7 +603,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             $this->createDTOFromPhotoSizes($game['photo']),
             $game['text'] ?? null,
             $this->createDTOFromMessageEntities($game['text_entities'] ?? null),
-            $this->createDTOFromAnimation($game['animation'] ?? null)
+            $this->createDTOFromAnimation($game['animation'] ?? null),
         );
     }
 
@@ -622,19 +617,19 @@ class DTOFactoryService implements DTOFactoryServiceInterface
         }
 
         return new PollDTO(
-            $poll['id'],
-            $poll['question'],
-            $this->createDTOFromPollOptions($poll['options']),
-            $poll['total_voter_count'],
-            $poll['is_closed'],
-            $poll['is_anonymous'],
-            $poll['type'],
-            $poll['allows_multiple_answers'],
-            $poll['correct_option_id'] ?? null,
-            $poll['explanation'] ?? null,
-            $this->createDTOFromMessageEntities($poll['explanation_entities'] ?? null),
-            $poll['open_period'] ?? null,
-            $poll['close_date'] ?? null
+            id: $poll['id'],
+            question: $poll['question'],
+            options: $this->createDTOFromPollOptions($poll['options']),
+            total_voter_count: $poll['total_voter_count'],
+            is_closed: $poll['is_closed'],
+            is_anonymous: $poll['is_anonymous'],
+            type: $poll['type'],
+            allows_multiple_answers: $poll['allows_multiple_answers'],
+            correct_option_id: $poll['correct_option_id'] ?? null,
+            explanation: $poll['explanation'] ?? null,
+            explanation_entities: $this->createDTOFromMessageEntities($poll['explanation_entities'] ?? null),
+            open_period: $poll['open_period'] ?? null,
+            close_date: $poll['close_date'] ?? null,
         );
     }
 
@@ -647,9 +642,16 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             return null;
         }
 
+        /**
+         * @param array<string, mixed>|null $item
+         *
+         * @return PollOptionDTO|null
+         */
+        $callback = fn(?array $item): ?PollOptionDTO => $this->createDTOFromPollOption($item);
+
         return $this->createDTOFromComplexData(
-            $pollOptions,
-            fn($item): ?PollOptionDTO => $this->createDTOFromPollOption($item)
+            data: $pollOptions,
+            callback: $callback,
         );
     }
 
@@ -664,7 +666,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
 
         return new PollOptionDTO(
             $pollOption['text'],
-            $pollOption['voter_count']
+            $pollOption['voter_count'],
         );
     }
 
@@ -684,7 +686,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             $venue['foursquare_id'] ?? null,
             $venue['foursquare_type'] ?? null,
             $venue['google_place_id'] ?? null,
-            $venue['google_place_type'] ?? null
+            $venue['google_place_type'] ?? null,
         );
     }
 
@@ -697,20 +699,30 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             return null;
         }
 
-        return $this->createDTOFromComplexData($users, fn($item): ?UserDTO => $this->createDTOFromUser($item));
+        /**
+         * @param array<string, mixed>|null $item
+         *
+         * @return UserDTO|null
+         */
+        $callback = fn(?array $item): ?UserDTO => $this->createDTOFromUser($item);
+
+        return $this->createDTOFromComplexData(
+            data: $users,
+            callback: $callback,
+        );
     }
 
     /**
      * @inheritDoc
      */
-    public function createDTOFromMessageAutoDeleteTimerChanged(?int $messageAutoDeleteTimerChanged
+    public function createDTOFromMessageAutoDeleteTimerChanged(?int $messageAutoDeleteTimerChanged,
     ): ?MessageAutoDeleteTimerChangedDTO {
         if (null === $messageAutoDeleteTimerChanged) {
             return null;
         }
 
         return new MessageAutoDeleteTimerChangedDTO(
-            $messageAutoDeleteTimerChanged
+            $messageAutoDeleteTimerChanged,
         );
     }
 
@@ -728,7 +740,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             $invoice['description'],
             $invoice['start_parameter'],
             $invoice['currency'],
-            $invoice['total_amount']
+            $invoice['total_amount'],
         );
     }
 
@@ -748,7 +760,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             $successfulPayment['shipping_option_id'] ?? null,
             $this->createDTOFromOrderInfo($successfulPayment['order_info'] ?? null),
             $successfulPayment['telegram_payment_charge_id'],
-            $successfulPayment['provider_payment_charge_id']
+            $successfulPayment['provider_payment_charge_id'],
         );
     }
 
@@ -765,7 +777,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             $orderInfo['name'] ?? null,
             $orderInfo['phone_number'] ?? null,
             $orderInfo['email'] ?? null,
-            $this->createDTOFromShippingAddress($orderInfo['shipping_address'] ?? null)
+                $this->createDTOFromShippingAddress($orderInfo['shipping_address'] ?? null),
         );
     }
 
@@ -784,7 +796,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             $shippingAddress['city'],
             $shippingAddress['street_line1'],
             $shippingAddress['street_line2'],
-            $shippingAddress['post_code']
+            $shippingAddress['post_code'],
         );
     }
 
@@ -811,7 +823,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
 
         return new PassportDataDTO(
             $this->createDTOFromEncryptedPassportElements($passportData['data']),
-            $this->createDTOFromEncryptedCredentials($passportData['credentials'])
+            $this->createDTOFromEncryptedCredentials($passportData['credentials']),
         );
     }
 
@@ -824,9 +836,18 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             return null;
         }
 
+        /**
+         * @param array<string, mixed>|null $item
+         *
+         * @return EncryptedPassportElementDTO|null
+         */
+        $callback = fn(?array $item): ?EncryptedPassportElementDTO => $this->createDTOFromEncryptedPassportElement(
+            $item,
+        );
+
         return $this->createDTOFromComplexData(
-            $encryptedPassportElements,
-            fn($item): ?EncryptedPassportElementDTO => $this->createDTOFromEncryptedPassportElement($item)
+            data: $encryptedPassportElements,
+            callback: $callback,
         );
     }
 
@@ -834,7 +855,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
      * @inheritDoc
      */
     public function createDTOFromEncryptedPassportElement(
-        ?array $encryptedPassportElement
+        ?array $encryptedPassportElement,
     ): ?EncryptedPassportElementDTO {
         if (null === $encryptedPassportElement) {
             return null;
@@ -863,9 +884,16 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             return null;
         }
 
+        /**
+         * @param array<string, mixed>|null $item
+         *
+         * @return PassportFileDTO|null
+         */
+        $callback = fn(?array $item): ?PassportFileDTO => $this->createDTOFromPassportFile($item);
+
         return $this->createDTOFromComplexData(
-            $passportFiles,
-            fn($item): ?PassportFileDTO => $this->createDTOFromPassportFile($item)
+            data: $passportFiles,
+            callback: $callback,
         );
     }
 
@@ -898,7 +926,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
         return new EncryptedCredentialsDTO(
             $encryptedCredentials['data'],
             $encryptedCredentials['hash'],
-            $encryptedCredentials['secret']
+            $encryptedCredentials['secret'],
         );
     }
 
@@ -914,7 +942,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
         return new ProximityAlertTriggeredDTO(
             $this->createDTOFromUser($proximityAlertTriggered['traveler']),
             $this->createDTOFromUser($proximityAlertTriggered['watcher']),
-            $proximityAlertTriggered['distance']
+            $proximityAlertTriggered['distance'],
         );
     }
 
@@ -930,7 +958,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
         return new ForumTopicCreatedDTO(
             $forumTopicCreated['name'],
             $forumTopicCreated['icon_color'],
-            $forumTopicCreated['icon_custom_emoji_id'] ?? null
+            $forumTopicCreated['icon_custom_emoji_id'] ?? null,
         );
     }
 
@@ -945,7 +973,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
 
         return new ForumTopicEditedDTO(
             $forumTopicEdited['name'] ?? null,
-            $forumTopicEdited['icon_custom_emoji_id'] ?? null
+                $forumTopicEdited['icon_custom_emoji_id'] ?? null,
         );
     }
 
@@ -989,7 +1017,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
      * @inheritDoc
      */
     public function createDTOFromGeneralForumTopicUnhidden(
-        ?array $generalForumTopicUnhidden
+        ?array $generalForumTopicUnhidden,
     ): ?GeneralForumTopicUnhiddenDTO {
         if (null === $generalForumTopicUnhidden) {
             return null;
@@ -1038,7 +1066,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
      * @inheritDoc
      */
     public function createDTOFromVideoChatParticipantsInvited(
-        ?array $videoChatParticipantsInvited
+        ?array $videoChatParticipantsInvited,
     ): ?VideoChatParticipantsInvitedDTO {
         if (null === $videoChatParticipantsInvited) {
             return null;
@@ -1058,7 +1086,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
 
         return new WebAppDataDTO(
             $webAppData['data'],
-            $webAppData['button_text']
+            $webAppData['button_text'],
         );
     }
 
@@ -1072,7 +1100,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
         }
 
         return new InlineKeyboardMarkupDTO(
-            $this->createDTOFromInlineKeyboardButtons($inlineKeyboardMarkup)
+            $this->createDTOFromInlineKeyboardButtons($inlineKeyboardMarkup),
         );
     }
 
@@ -1085,9 +1113,16 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             return null;
         }
 
+        /**
+         * @param array<string, mixed>|null $item
+         *
+         * @return InlineKeyboardButtonDTO|null
+         */
+        $callback = fn(?array $item): ?InlineKeyboardButtonDTO => $this->createDTOFromInlineKeyboardButton($item);
+
         return $this->createDTOFromComplexData(
-            $inlineKeyboardButtons,
-            fn($item): ?InlineKeyboardButtonDTO => $this->createDTOFromInlineKeyboardButton($item)
+            data: $inlineKeyboardButtons,
+            callback: $callback,
         );
     }
 
@@ -1109,7 +1144,7 @@ class DTOFactoryService implements DTOFactoryServiceInterface
             $inlineKeyboardButton['switch_inline_query'] ?? null,
             $inlineKeyboardButton['switch_inline_query_current_chat'] ?? null,
             $this->createDTOFromCallbackGame($inlineKeyboardButton['callback_game'] ?? null),
-            $inlineKeyboardButton['pay'] ?? null
+            $inlineKeyboardButton['pay'] ?? null,
 
         );
     }
@@ -1153,5 +1188,27 @@ class DTOFactoryService implements DTOFactoryServiceInterface
         }
 
         return new CallbackGameDTO($callbackGame);
+    }
+
+    /**
+     * @template T
+     * @param array<string, mixed>              $data
+     * @param callable(?array<string, mixed>):T $callback
+     *
+     * @return array<int, T>
+     */
+    private function createDTOFromComplexData(array $data, callable $callback): array
+    {
+        return array_reduce(
+            $data,
+            static function (array $carry, ?array $item) use ($callback): array {
+                if (null !== (($result = $callback($item)))) {
+                    $carry[] = $result;
+                }
+
+                return $carry;
+            },
+            [],
+        );
     }
 }

@@ -2,7 +2,7 @@
 
 namespace Test\XGuard\Bot\Telegram\Application\Service;
 
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use Test\XGuard\Bot\Telegram\Domain\DTO\AnimationDTOTest;
 use Test\XGuard\Bot\Telegram\Domain\DTO\AudioDTOTest;
 use Test\XGuard\Bot\Telegram\Domain\DTO\CallbackGameDTOTest;
@@ -59,7 +59,7 @@ use Throwable;
 /**
  *
  */
-final class DTOFactoryServiceTest extends TestCase
+final class DTOFactoryServiceTest extends AbstractTestCase
 {
 
 

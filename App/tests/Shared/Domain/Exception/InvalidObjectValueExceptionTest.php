@@ -2,13 +2,13 @@
 
 namespace Test\XGuard\Bot\Shared\Domain\Exception;
 
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Shared\Domain\Exception\InvalidObjectValueException;
 
 /**
  *
  */
-final class InvalidObjectValueExceptionTest extends TestCase
+final class InvalidObjectValueExceptionTest extends AbstractTestCase
 {
 
     /**

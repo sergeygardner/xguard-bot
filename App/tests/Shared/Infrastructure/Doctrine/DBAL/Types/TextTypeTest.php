@@ -3,15 +3,14 @@
 namespace Test\XGuard\Bot\Shared\Infrastructure\Doctrine\Types;
 
 use Doctrine\DBAL\Exception;
-use PHPUnit\Framework\TestCase;
-use Test\XGuard\Bot\InMemoryEntityManager;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Shared\Domain\ValueObject\TextValueObject;
 use XGuard\Bot\Shared\Infrastructure\Doctrine\DBAL\Types\TextType;
 
 /**
  *
  */
-final class TextTypeTest extends TestCase
+final class TextTypeTest extends AbstractTestCase
 {
 
     /**
@@ -21,10 +20,9 @@ final class TextTypeTest extends TestCase
     public function testConstruct(): void
     {
 
-        $databasePlatform = (new InMemoryEntityManager())->getConnection()->getDatabasePlatform();
+        $databasePlatform = $this->mockedEntityManager->getConnection()->getDatabasePlatform();
         $textTypeType     = new TextType();
         self::assertIsObject($textTypeType);
-        self::assertNotEmpty($textTypeType->getName());
         self::assertNotEmpty($textTypeType->getBindingType());
         self::assertNotEmpty(
             $textTypeType->convertToDatabaseValue(new TextValueObject('text'), $databasePlatform)
@@ -44,7 +42,5 @@ final class TextTypeTest extends TestCase
                 $databasePlatform
             )
         );
-        self::assertFalse($textTypeType->canRequireSQLConversion());
-        self::assertFalse($textTypeType->requiresSQLCommentHint($databasePlatform));
     }
 }

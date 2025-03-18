@@ -3,14 +3,14 @@
 namespace Test\XGuard\Bot\Shared\Domain\Entity;
 
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Shared\Domain\Entity\ChannelToBotEntity;
 use XGuard\Bot\Shared\Domain\ValueObject\UuidValueObject;
 
 /**
  *
  */
-final class ChannelToBotEntityTest extends TestCase
+final class ChannelToBotEntityTest extends AbstractTestCase
 {
 
     /**
@@ -23,6 +23,8 @@ final class ChannelToBotEntityTest extends TestCase
      */
     public function setUp(): void
     {
+        parent::setUp();
+
         $this->channelToBotEntity = new ChannelToBotEntity(
             UuidValueObject::generate(),
             UuidValueObject::generate(),

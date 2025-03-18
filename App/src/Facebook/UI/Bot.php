@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\UI;
 
 use Console_Table;
@@ -34,6 +36,8 @@ final class Bot extends AbstractCommand
 {
 
     /**
+     * @param array<string, mixed> $options
+     *
      * @throws \Doctrine\DBAL\Exception
      * @throws MissingMappingDriverImplementation|ORMException
      */
@@ -59,7 +63,7 @@ final class Bot extends AbstractCommand
                     'client_id'     => new ClientIdValueObject($this->consoleOptionService->getClientId()),
                     'client_secret' => new ClientSecretValueObject($this->consoleOptionService->getClientSecret()),
                     'name'          => new BotNameValueObject($this->consoleOptionService->getBotName()),
-                ]
+                ],
             );
 
             if (null === $bot) {
@@ -68,8 +72,8 @@ final class Bot extends AbstractCommand
                         UuidValueObject::generate(),
                         new ClientIdValueObject($this->consoleOptionService->getClientId()),
                         new ClientSecretValueObject($this->consoleOptionService->getClientSecret()),
-                        new BotNameValueObject($this->consoleOptionService->getBotName())
-                    )
+                        new BotNameValueObject($this->consoleOptionService->getBotName()),
+                    ),
                 );
                 $this->entityManager->flush();
             }
@@ -117,13 +121,13 @@ final class Bot extends AbstractCommand
                     'client_id'     => new ClientIdValueObject($this->consoleOptionService->getClientId()),
                     'client_secret' => new ClientSecretValueObject($this->consoleOptionService->getClientSecret()),
                     'name'          => new BotNameValueObject($this->consoleOptionService->getBotName()),
-                ]
+                ],
             );
 
             if (null !== $bot) {
                 $bot->setClientId(new ClientIdValueObject($this->consoleOptionService->getNewClientId()));
                 $bot->setClientSecret(
-                    new ClientSecretValueObject($this->consoleOptionService->getNewClientSecret())
+                    new ClientSecretValueObject($this->consoleOptionService->getNewClientSecret()),
                 );
                 $bot->setName(new BotNameValueObject($this->consoleOptionService->getNewBotName()));
 
@@ -151,7 +155,7 @@ final class Bot extends AbstractCommand
                     'client_id'     => new ClientIdValueObject($this->consoleOptionService->getClientId()),
                     'client_secret' => new ClientSecretValueObject($this->consoleOptionService->getClientSecret()),
                     'name'          => new BotNameValueObject($this->consoleOptionService->getBotName()),
-                ]
+                ],
             );
 
             if (null !== $bot) {

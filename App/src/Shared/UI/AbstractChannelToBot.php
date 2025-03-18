@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,19 +8,22 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Shared\UI;
 
 use Console_Table;
+use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\Types\Type;
 use Doctrine\ORM\Exception\MissingMappingDriverImplementation;
 use Doctrine\ORM\Exception\ORMException;
-use Error;
-use Exception;
+use Throwable;
+use XGuard\Bot\Facebook\Domain\Entity\ChannelToBotEntity as FacebookChannelToBotEntity;
 use XGuard\Bot\Facebook\Infrastructure\Repository\ChannelToBotRepositoryInterface as FacebookChannelToBotRepositoryInterface;
-use XGuard\Bot\Shared\Domain\Entity\ChannelToBotEntity;
+use XGuard\Bot\Shared\Domain\Entity\ChannelToBotEntity as SharedChannelToBotEntity;
 use XGuard\Bot\Shared\Domain\ValueObject\UuidValueObject;
 use XGuard\Bot\Shared\Infrastructure\Doctrine\DBAL\Types\UuidType;
 use XGuard\Bot\Shared\Infrastructure\Repository\ChannelToBotRepositoryInterface as SharedChannelToBotRepositoryInterface;
+use XGuard\Bot\Telegram\Domain\Entity\ChannelToBotEntity as TelegramChannelToBotEntity;
 use XGuard\Bot\Telegram\Infrastructure\Repository\ChannelToBotRepositoryInterface as TelegramChannelToBotRepositoryInterface;
 
 /**
@@ -29,12 +33,19 @@ abstract class AbstractChannelToBot extends AbstractCommand
 {
 
     /**
-     * @var SharedChannelToBotRepositoryInterface|TelegramChannelToBotRepositoryInterface|FacebookChannelToBotRepositoryInterface
+     * @var class-string
      */
-    protected mixed $channelToBotRepository;
+    protected string $entityClassName;
 
     /**
-     * @throws \Doctrine\DBAL\Exception
+     * @var FacebookChannelToBotRepositoryInterface|TelegramChannelToBotRepositoryInterface|SharedChannelToBotRepositoryInterface $channelToBotRepository
+     */
+    protected FacebookChannelToBotRepositoryInterface|TelegramChannelToBotRepositoryInterface|SharedChannelToBotRepositoryInterface $channelToBotRepository;
+
+    /**
+     * @param array<string, mixed> $options
+     *
+     * @throws Exception
      * @throws MissingMappingDriverImplementation
      * @throws ORMException
      */
@@ -55,22 +66,22 @@ abstract class AbstractChannelToBot extends AbstractCommand
                 [
                     'channel_id' => new UuidValueObject($this->consoleOptionService->getChannelId()),
                     'bot_id'     => new UuidValueObject($this->consoleOptionService->getBotId()),
-                ]
+                ],
             );
 
             if (null === $channel) {
                 $this->entityManager->persist(
-                    new (static::ENTITY_CLASS_NAME)(
+                    new ($this->entityClassName)(
                         UuidValueObject::generate(),
                         new UuidValueObject($this->consoleOptionService->getChannelId()),
-                        new UuidValueObject($this->consoleOptionService->getBotId())
-                    )
+                        new UuidValueObject($this->consoleOptionService->getBotId()),
+                    ),
                 );
                 $this->entityManager->flush();
             }
 
             $this->read();
-        } catch (Error|Exception $e) {
+        } catch (Throwable $e) {
             echo PHP_EOL, $e->getMessage(), PHP_EOL, UuidValueObject::generate(), PHP_EOL;
         }
     }
@@ -87,13 +98,13 @@ abstract class AbstractChannelToBot extends AbstractCommand
 
             foreach ($this->channelToBotRepository->findAll() as $channel) {
                 /**
-                 * @var ChannelToBotEntity $channel
+                 * @var FacebookChannelToBotEntity|TelegramChannelToBotEntity|SharedChannelToBotEntity $channel
                  */
                 $consoleTable->addRow($channel->jsonSerialize());
             }
 
             echo $consoleTable->getTable();
-        } catch (Error|Exception $e) {
+        } catch (Throwable $e) {
             echo PHP_EOL, $e->getMessage(), PHP_EOL, UuidValueObject::generate(), PHP_EOL;
         }
     }
@@ -109,7 +120,7 @@ abstract class AbstractChannelToBot extends AbstractCommand
                     'id'         => new UuidValueObject($this->consoleOptionService->getId()),
                     'channel_id' => new UuidValueObject($this->consoleOptionService->getChannelId()),
                     'bot_id'     => new UuidValueObject($this->consoleOptionService->getBotId()),
-                ]
+                ],
             );
 
             if (null !== $channel) {
@@ -122,7 +133,7 @@ abstract class AbstractChannelToBot extends AbstractCommand
 
             $this->read();
 
-        } catch (Error|Exception $e) {
+        } catch (Throwable $e) {
             echo PHP_EOL, $e->getMessage(), PHP_EOL, UuidValueObject::generate(), PHP_EOL;
         }
     }
@@ -138,7 +149,7 @@ abstract class AbstractChannelToBot extends AbstractCommand
                     'id'         => new UuidValueObject($this->consoleOptionService->getId()),
                     'channel_id' => new UuidValueObject($this->consoleOptionService->getChannelId()),
                     'bot_id'     => new UuidValueObject($this->consoleOptionService->getBotId()),
-                ]
+                ],
             );
 
             if (null !== $channel) {
@@ -148,7 +159,7 @@ abstract class AbstractChannelToBot extends AbstractCommand
 
             $this->read();
 
-        } catch (Error|Exception $e) {
+        } catch (Throwable $e) {
             echo PHP_EOL, $e->getMessage(), PHP_EOL, UuidValueObject::generate(), PHP_EOL;
         }
     }

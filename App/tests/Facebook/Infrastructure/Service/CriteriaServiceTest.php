@@ -2,7 +2,7 @@
 
 namespace Test\XGuard\Bot\Facebook\Infrastructure\Service;
 
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Facebook\Infrastructure\Doctrine\Repository\BotRepository;
 use XGuard\Bot\Facebook\Infrastructure\Doctrine\Repository\ChannelRepository;
 use XGuard\Bot\Facebook\Infrastructure\Service\CriteriaService;
@@ -11,7 +11,7 @@ use XGuard\Bot\Shared\Domain\DTO\CriteriaDTO;
 /**
  *
  */
-final class CriteriaServiceTest extends TestCase
+final class CriteriaServiceTest extends AbstractTestCase
 {
 
     /**

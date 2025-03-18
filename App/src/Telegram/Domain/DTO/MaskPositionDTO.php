@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Telegram\Domain\DTO;
 
 use JsonSerializable;
@@ -27,13 +29,13 @@ final class MaskPositionDTO implements JsonSerializable
         public readonly string $point,
         public readonly float $x_shift,
         public readonly float $y_shift,
-        public readonly float $scale
+        public readonly float $scale,
     ) {
 
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed> 
      */
     public function jsonSerialize(): array
     {

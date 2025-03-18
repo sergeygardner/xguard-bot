@@ -2,7 +2,7 @@
 
 namespace Test\XGuard\Bot\Telegram\Infrastructure\Service;
 
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Shared\Domain\DTO\CriteriaDTO;
 use XGuard\Bot\Telegram\Infrastructure\Doctrine\Repository\BotRepository;
 use XGuard\Bot\Telegram\Infrastructure\Doctrine\Repository\ChannelRepository;
@@ -11,7 +11,7 @@ use XGuard\Bot\Telegram\Infrastructure\Service\CriteriaService;
 /**
  *
  */
-final class CriteriaServiceTest extends TestCase
+final class CriteriaServiceTest extends AbstractTestCase
 {
 
     /**

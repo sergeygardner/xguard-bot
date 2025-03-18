@@ -3,15 +3,14 @@
 namespace Test\XGuard\Bot\Shared\Infrastructure\Doctrine\DBAL\Types;
 
 use Doctrine\DBAL\Exception;
-use PHPUnit\Framework\TestCase;
-use Test\XGuard\Bot\InMemoryEntityManager;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Shared\Domain\ValueObject\BotNameValueObject;
 use XGuard\Bot\Shared\Infrastructure\Doctrine\DBAL\Types\BotNameType;
 
 /**
  *
  */
-final class BotNameTypeTest extends TestCase
+final class BotNameTypeTest extends AbstractTestCase
 {
 
     /**
@@ -20,10 +19,9 @@ final class BotNameTypeTest extends TestCase
      */
     public function testConstruct(): void
     {
-        $databasePlatform = (new InMemoryEntityManager())->getConnection()->getDatabasePlatform();
+        $databasePlatform = $this->mockedEntityManager->getConnection()->getDatabasePlatform();
         $botNameType      = new BotNameType();
         self::assertIsObject($botNameType);
-        self::assertNotEmpty($botNameType->getName());
         self::assertNotEmpty($botNameType->getBindingType());
         self::assertNotEmpty(
             $botNameType->convertToDatabaseValue(new BotNameValueObject('botName'), $databasePlatform)
@@ -43,7 +41,5 @@ final class BotNameTypeTest extends TestCase
                 $databasePlatform
             )
         );
-        self::assertFalse($botNameType->canRequireSQLConversion());
-        self::assertFalse($botNameType->requiresSQLCommentHint($databasePlatform));
     }
 }

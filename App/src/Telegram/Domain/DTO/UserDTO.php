@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Telegram\Domain\DTO;
 
 use JsonSerializable;
@@ -41,13 +43,13 @@ final class UserDTO implements JsonSerializable
         public readonly ?bool $added_to_attachment_menu,
         public readonly ?bool $can_join_groups,
         public readonly ?bool $can_read_all_group_messages,
-        public readonly ?bool $supports_inline_queries
+        public readonly ?bool $supports_inline_queries,
     ) {
 
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed> 
      */
     public function jsonSerialize(): array
     {

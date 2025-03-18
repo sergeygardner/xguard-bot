@@ -2,14 +2,14 @@
 
 namespace Test\XGuard\Bot\Shared\Infrastructure\Doctrine\Repository;
 
-use PHPUnit\Framework\TestCase;
-use Test\XGuard\Bot\InMemoryEntityManager;
+use Test\XGuard\Bot\AbstractTestCase;
+use XGuard\Bot\Shared\Domain\Entity\MessageActionEntity;
 use XGuard\Bot\Shared\Infrastructure\Doctrine\Repository\MessageActionRepository;
 
 /**
  *
  */
-final class MessageActionRepositoryTest extends TestCase
+final class MessageActionRepositoryTest extends AbstractTestCase
 {
 
     /**
@@ -17,6 +17,8 @@ final class MessageActionRepositoryTest extends TestCase
      */
     public function testConstruct(): void
     {
-        self::assertIsObject(new MessageActionRepository(new InMemoryEntityManager()));
+        $this->mockClassMetadata(MessageActionEntity::class);
+
+        self::assertIsObject(new MessageActionRepository($this->mockedEntityManager));
     }
 }

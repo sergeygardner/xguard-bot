@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Shared\Infrastructure\Doctrine\DBAL\Migrations;
 
 use Doctrine\DBAL\Schema\Schema;
@@ -32,7 +34,7 @@ final class Version20230715001426 extends AbstractMigration
     public function up(Schema $schema): void
     {
         $this->addSql(
-            "CREATE TYPE message_action AS ENUM ('sent','close','open','error');"
+            "CREATE TYPE message_action AS ENUM ('sent','close','open','error');",
         );
         $this->addSql(
             '
@@ -44,7 +46,7 @@ final class Version20230715001426 extends AbstractMigration
                     action_date         timestamp       not null,
                     action              message_action  not null
                 );       
-            '
+            ',
         );
     }
 

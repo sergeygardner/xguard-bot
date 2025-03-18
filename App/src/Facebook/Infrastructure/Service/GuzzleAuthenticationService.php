@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Infrastructure\Service;
 
 use GuzzleHttp\Client;
@@ -30,7 +32,7 @@ final class GuzzleAuthenticationService implements AuthenticationServiceInterfac
     public function __construct(
         private readonly Client $client,
         private readonly RequestURIServiceInterface $requestURIService,
-        private readonly DTOFactoryServiceInterface $DTOFactoryService
+        private readonly DTOFactoryServiceInterface $DTOFactoryService,
     ) {
 
     }
@@ -44,13 +46,13 @@ final class GuzzleAuthenticationService implements AuthenticationServiceInterfac
             return $this->DTOFactoryService->createDTOFromAccessToken(
                 json_decode(
                     $this->client->get(
-                        (string)$this->requestURIService->getAccessToken($clientId, $clientSecret)
+                        (string)$this->requestURIService->getAccessToken($clientId, $clientSecret),
                     )
                         ->getBody()->getContents(),
                     true,
                     512,
-                    JSON_THROW_ON_ERROR
-                ) ?? []
+                    JSON_THROW_ON_ERROR,
+                ) ?? [],
             );
         } catch (GuzzleException|JsonException $e) {
             print_r($e);

@@ -2,14 +2,14 @@
 
 namespace Test\XGuard\Bot\Telegram\Infrastructure\Doctrine\Repository;
 
-use PHPUnit\Framework\TestCase;
-use Test\XGuard\Bot\InMemoryEntityManager;
+use Test\XGuard\Bot\AbstractTestCase;
+use XGuard\Bot\Telegram\Domain\Entity\ChannelToBotEntity;
 use XGuard\Bot\Telegram\Infrastructure\Doctrine\Repository\ChannelToBotRepository;
 
 /**
  *
  */
-final class ChannelToBotRepositoryTest extends TestCase
+final class ChannelToBotRepositoryTest extends AbstractTestCase
 {
 
     /**
@@ -17,6 +17,8 @@ final class ChannelToBotRepositoryTest extends TestCase
      */
     public function testConstruct(): void
     {
-        self::assertIsObject(new ChannelToBotRepository(new InMemoryEntityManager()));
+        $this->mockClassMetadata(ChannelToBotEntity::class);
+
+        self::assertIsObject(new ChannelToBotRepository($this->mockedEntityManager));
     }
 }

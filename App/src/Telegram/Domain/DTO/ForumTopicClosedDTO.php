@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Telegram\Domain\DTO;
 
 use JsonSerializable;
@@ -16,22 +18,15 @@ use JsonSerializable;
  */
 final class ForumTopicClosedDTO implements JsonSerializable
 {
-
     /**
-     * @var array
+     * @param array<string, mixed> $values
      */
-    public readonly array $values;
-
-    /**
-     *
-     */
-    public function __construct($values)
+    public function __construct(public readonly array $values)
     {
-        $this->values = $values;
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed> 
      */
     public function jsonSerialize(): array
     {

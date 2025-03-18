@@ -3,20 +3,20 @@
 namespace Test\XGuard\Bot\Facebook\Domain\DTO;
 
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Facebook\Application\Service\DTOFactoryService;
 use XGuard\Bot\Facebook\Domain\Exception\ModifyReadOnlyPropertyInDTOException;
 
 /**
  *
  */
-final class MessengerDestinationPageWelcomeMessageDTOTest extends TestCase
+final class MessengerDestinationPageWelcomeMessageDTOTest extends AbstractTestCase
 {
 
     /**
      * @return array[]
      */
-    public function dataProvider(): array
+    public static function dataProvider(): array
     {
         return [
             [

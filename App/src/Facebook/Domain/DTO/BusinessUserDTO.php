@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Domain\DTO;
 
 use JsonSerializable;
@@ -44,13 +46,13 @@ class BusinessUserDTO implements JsonSerializable
         public readonly ?string $pending_email,
         public readonly ?string $role,
         public readonly ?string $title,
-        public readonly ?string $two_fac_status
+        public readonly ?string $two_fac_status,
     ) {
 
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed>
      */
     public function jsonSerialize(): array
     {

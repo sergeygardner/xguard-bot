@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Shared\UI;
 
 use Doctrine\DBAL\DriverManager;
@@ -35,6 +37,8 @@ abstract class AbstractCommand
     protected EntityManager $entityManager;
 
     /**
+     * @param array<string, mixed> $options
+     *
      * @throws Exception
      * @throws MissingMappingDriverImplementation
      * @throws ORMException
@@ -42,7 +46,7 @@ abstract class AbstractCommand
     public function __construct(array $options)
     {
         $this->consoleOptionService = new ConsoleOptionService(
-            $options
+            $options,
         );
 
         $paths     = [__DIR__."/../../../config/doctrine/mapping"];

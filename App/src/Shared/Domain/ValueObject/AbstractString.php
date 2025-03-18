@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Shared\Domain\ValueObject;
 
 use Assert\Assert;
@@ -61,7 +63,7 @@ abstract class AbstractString implements ValueObjectInterface
             throw new InvalidObjectValueException(
                 "Value is not valid string: '$value'",
                 E_USER_ERROR,
-                $exception
+                $exception,
             );
         }
     }
@@ -81,7 +83,7 @@ abstract class AbstractString implements ValueObjectInterface
     {
         $this->assertion->length(
             mb_strlen(trim($this->value)),
-            "The value must not contain any leading or trailing whitespaces"
+            "The value must not contain any leading or trailing whitespaces",
         );
 
         return $this;

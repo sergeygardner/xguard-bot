@@ -26,6 +26,6 @@ try {
     Type::addType('TokenType', TokenType::class);
     Type::addType('TypeType', TypeType::class);
     Type::addType('UuidType', UuidType::class);
-} catch (Exception $e) {
+} catch (Throwable $e) {
 
 }

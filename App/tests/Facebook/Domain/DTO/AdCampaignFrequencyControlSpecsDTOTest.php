@@ -1,9 +1,10 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 
 namespace Test\XGuard\Bot\Facebook\Domain\DTO;
 
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use TypeError;
 use XGuard\Bot\Facebook\Application\Service\DTOFactoryService;
 use XGuard\Bot\Facebook\Domain\Enum\AdCampaignFrequencyControlSpecsEnum;
@@ -11,28 +12,32 @@ use XGuard\Bot\Facebook\Domain\Enum\AdCampaignFrequencyControlSpecsEnum;
 /**
  *
  */
-final class AdCampaignFrequencyControlSpecsDTOTest extends TestCase
+final class AdCampaignFrequencyControlSpecsDTOTest extends AbstractTestCase
 {
 
     /**
      * @return array[]
      */
-    public function dataProvider(): array
+    public static function dataProvider(): array
     {
         return [
             [
                 [
-                    'event'         => 'IMPRESSIONS',//AdCampaignFrequencyControlSpecsEnum::IMPRESSIONS
-                    'interval_days' => 1,
-                    'max_frequency' => 2,
+                    [
+                        'event'         => AdCampaignFrequencyControlSpecsEnum::IMPRESSIONS->name,
+                        'interval_days' => 1,
+                        'max_frequency' => 2,
+                    ],
                 ],
                 '',
             ],
             [
                 [
-                    'event'         => 'IMPRESSIONS2',//AdCampaignFrequencyControlSpecsEnum::IMPRESSIONS2?
-                    'interval_days' => 1,
-                    'max_frequency' => 2,
+                    [
+                        'event'         => 'IMPRESSIONS2',//AdCampaignFrequencyControlSpecsEnum::IMPRESSIONS2?
+                        'interval_days' => 1,
+                        'max_frequency' => 2,
+                    ],
                 ],
                 TypeError::class,
             ],
@@ -59,16 +64,19 @@ final class AdCampaignFrequencyControlSpecsDTOTest extends TestCase
 
         $adCampaignFrequencyControlSpecsDTO = $DTOFactoryService->createDTOFromAdCampaignFrequencyControlSpecs($data);
 
-        self::assertIsObject($adCampaignFrequencyControlSpecsDTO);
-        self::assertEquals(
-            constant((AdCampaignFrequencyControlSpecsEnum::class).'::'.$data['event']),
-            $adCampaignFrequencyControlSpecsDTO->event
-        );
-        self::assertEquals($data['interval_days'], $adCampaignFrequencyControlSpecsDTO->interval_days);
-        self::assertEquals($data['max_frequency'], $adCampaignFrequencyControlSpecsDTO->max_frequency);
+        foreach ($adCampaignFrequencyControlSpecsDTO as $key => $adCampaignFrequencyControlSpecDTO) {
+            self::assertIsObject($adCampaignFrequencyControlSpecDTO);
+            self::assertEquals(
+                constant((AdCampaignFrequencyControlSpecsEnum::class).'::'.$data[$key]['event']),
+                $adCampaignFrequencyControlSpecDTO->event,
+            );
+            self::assertEquals($data[$key]['interval_days'], $adCampaignFrequencyControlSpecDTO->interval_days);
+            self::assertEquals($data[$key]['max_frequency'], $adCampaignFrequencyControlSpecDTO->max_frequency);
+        }
+
         self::assertEquals(
             json_encode($data, JSON_THROW_ON_ERROR),
-            json_encode($adCampaignFrequencyControlSpecsDTO, JSON_THROW_ON_ERROR)
+            json_encode($adCampaignFrequencyControlSpecsDTO, JSON_THROW_ON_ERROR),
         );
     }
 }

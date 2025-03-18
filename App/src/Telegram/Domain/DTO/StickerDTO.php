@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Telegram\Domain\DTO;
 
 use JsonSerializable;
@@ -47,13 +49,13 @@ final class StickerDTO implements JsonSerializable
         public readonly ?FileDTO $premium_animation,
         public readonly ?MaskPositionDTO $mask_position,
         public readonly ?string $custom_emoji_id,
-        public readonly ?int $file_size
+        public readonly ?int $file_size,
     ) {
 
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed> 
      */
     public function jsonSerialize(): array
     {

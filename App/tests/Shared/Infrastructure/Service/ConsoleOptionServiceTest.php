@@ -2,19 +2,19 @@
 
 namespace Test\XGuard\Bot\Shared\Infrastructure\Service;
 
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Shared\Infrastructure\Service\ConsoleOptionService;
 
 /**
  *
  */
-final class ConsoleOptionServiceTest extends TestCase
+final class ConsoleOptionServiceTest extends AbstractTestCase
 {
 
     /**
      * @return array[]
      */
-    public function dataProvider(): array
+    public static function dataProvider(): array
     {
         return [
             [

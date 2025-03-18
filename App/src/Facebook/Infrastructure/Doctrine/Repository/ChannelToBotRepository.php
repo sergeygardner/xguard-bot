@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Infrastructure\Doctrine\Repository;
 
 use Doctrine\ORM\EntityManagerInterface;
@@ -16,7 +18,7 @@ use XGuard\Bot\Facebook\Infrastructure\Repository\ChannelToBotRepositoryInterfac
 use XGuard\Bot\Shared\Domain\ValueObject\UuidValueObject;
 
 /**
- *
+ * @extends EntityRepository<ChannelToBotEntity>
  */
 class ChannelToBotRepository extends EntityRepository implements ChannelToBotRepositoryInterface
 {

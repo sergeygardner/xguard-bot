@@ -3,13 +3,13 @@
 namespace Test\XGuard\Bot\Facebook\Domain\Enum;
 
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Facebook\Domain\Enum\VideoStatusEnum;
 
 /**
  *
  */
-final class VideoStatusEnumTest extends TestCase
+final class VideoStatusEnumTest extends AbstractTestCase
 {
 
     /**

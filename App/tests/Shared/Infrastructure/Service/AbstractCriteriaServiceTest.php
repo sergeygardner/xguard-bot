@@ -2,7 +2,7 @@
 
 namespace Test\XGuard\Bot\Shared\Infrastructure\Service;
 
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Shared\Domain\DTO\CriteriaDTO;
 use XGuard\Bot\Shared\Domain\ValueObject\UuidValueObject;
 use XGuard\Bot\Shared\Infrastructure\Doctrine\Repository\ChannelToBotRepository;
@@ -13,7 +13,7 @@ use XGuard\Bot\Shared\Infrastructure\Service\AbstractCriteriaService;
 /**
  *
  */
-final class AbstractCriteriaServiceTest extends TestCase
+final class AbstractCriteriaServiceTest extends AbstractTestCase
 {
 
     /**

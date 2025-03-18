@@ -5,7 +5,7 @@ namespace Test\XGuard\Bot\Shared\Domain\Entity;
 use DateTimeImmutable;
 use DateTimeInterface;
 use JsonException;
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Shared\Domain\Entity\MessageActionEntity;
 use XGuard\Bot\Shared\Domain\ValueObject\ActionValueObject;
 use XGuard\Bot\Shared\Domain\ValueObject\UuidValueObject;
@@ -13,7 +13,7 @@ use XGuard\Bot\Shared\Domain\ValueObject\UuidValueObject;
 /**
  *
  */
-final class MessageActionEntityTest extends TestCase
+final class MessageActionEntityTest extends AbstractTestCase
 {
 
     /**
@@ -26,11 +26,13 @@ final class MessageActionEntityTest extends TestCase
      */
     public function setUp(): void
     {
+        parent::setUp();
+
         $this->messageActionEntity = new MessageActionEntity(
             UuidValueObject::generate(),
             UuidValueObject::generate(),
             UuidValueObject::generate(),
-            new DateTimeImmutable,
+            new DateTimeImmutable(),
             ActionValueObject::createOpen()
         );
     }

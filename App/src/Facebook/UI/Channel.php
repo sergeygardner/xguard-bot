@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\UI;
 
 use Console_Table;
@@ -35,6 +37,8 @@ final class Channel extends AbstractCommand
 {
 
     /**
+     * @param array<string, mixed> $options
+     *
      * @throws \Doctrine\DBAL\Exception
      * @throws MissingMappingDriverImplementation
      * @throws ORMException
@@ -62,7 +66,7 @@ final class Channel extends AbstractCommand
                     'channel_id' => new ChannelIdValueObject($this->consoleOptionService->getChannelId()),
                     'name'       => new ChannelNameValueObject($this->consoleOptionService->getChannelName()),
                     'type'       => new TypeValueObject($this->consoleOptionService->getChannelType()),
-                ]
+                ],
             );
 
             if (null === $channel) {
@@ -71,8 +75,8 @@ final class Channel extends AbstractCommand
                         UuidValueObject::generate(),
                         new ChannelIdValueObject($this->consoleOptionService->getChannelId()),
                         new ChannelNameValueObject($this->consoleOptionService->getChannelName()),
-                        new TypeValueObject($this->consoleOptionService->getChannelType())
-                    )
+                        new TypeValueObject($this->consoleOptionService->getChannelType()),
+                    ),
                 );
                 $this->entityManager->flush();
             }
@@ -120,7 +124,7 @@ final class Channel extends AbstractCommand
                     'channel_id' => new ChannelIdValueObject($this->consoleOptionService->getChannelId()),
                     'name'       => new ChannelNameValueObject($this->consoleOptionService->getChannelName()),
                     'type'       => new TypeValueObject($this->consoleOptionService->getChannelType()),
-                ]
+                ],
             );
 
             if (null !== $channel) {
@@ -152,7 +156,7 @@ final class Channel extends AbstractCommand
                     'channel_id' => new ChannelIdValueObject($this->consoleOptionService->getChannelId()),
                     'name'       => new ChannelNameValueObject($this->consoleOptionService->getChannelName()),
                     'type'       => new TypeValueObject($this->consoleOptionService->getChannelType()),
-                ]
+                ],
             );
 
             if (null !== $channel) {

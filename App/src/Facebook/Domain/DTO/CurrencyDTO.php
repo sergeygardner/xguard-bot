@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\Domain\DTO;
 
 use JsonSerializable;
@@ -28,13 +30,13 @@ class CurrencyDTO implements JsonSerializable
         public readonly int $currency_offset,
         public readonly float $usd_exchange,
         public readonly float $usd_exchange_inverse,
-        public readonly string $user_currency
+        public readonly string $user_currency,
     ) {
 
     }
 
     /**
-     * @inheritDoc
+     * @return array<string, mixed> 
      */
     public function jsonSerialize(): array
     {

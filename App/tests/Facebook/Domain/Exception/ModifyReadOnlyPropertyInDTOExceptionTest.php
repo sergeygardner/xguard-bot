@@ -2,13 +2,13 @@
 
 namespace Test\XGuard\Bot\Facebook\Domain\Exception;
 
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Facebook\Domain\Exception\ModifyReadOnlyPropertyInDTOException;
 
 /**
  *
  */
-final class ModifyReadOnlyPropertyInDTOExceptionTest extends TestCase
+final class ModifyReadOnlyPropertyInDTOExceptionTest extends AbstractTestCase
 {
 
     /**

@@ -1,4 +1,5 @@
-<?php declare(strict_types=1);
+<?php
+declare(strict_types=1);
 /*
  * This file is part of XGuardBot.
  *
@@ -7,6 +8,7 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace XGuard\Bot\Facebook\UI;
 
 use Doctrine\DBAL\Exception;
@@ -25,10 +27,10 @@ final class ChannelToBot extends AbstractChannelToBot
     /**
      *
      */
-    protected const ENTITY_CLASS_NAME = ChannelToBotEntity::class;
+    protected string $entityClassName = ChannelToBotEntity::class;
 
     /**
-     * @param array $options
+     * @param array<string, mixed> $options
      *
      * @throws MissingMappingDriverImplementation
      * @throws Exception|ORMException

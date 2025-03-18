@@ -2,20 +2,20 @@
 
 namespace Test\XGuard\Bot\Facebook\Domain\DTO;
 
-use PHPUnit\Framework\TestCase;
+use Test\XGuard\Bot\AbstractTestCase;
 use XGuard\Bot\Facebook\Application\Service\DTOFactoryService;
 use XGuard\Bot\Facebook\Domain\Exception\ModifyReadOnlyPropertyInDTOException;
 
 /**
  *
  */
-final class AdRecommendationDataDTOTest extends TestCase
+final class AdRecommendationDataDTOTest extends AbstractTestCase
 {
 
     /**
      * @return array[]
      */
-    public function dataProvider(): array
+    public static function dataProvider(): array
     {
         return [
             [
